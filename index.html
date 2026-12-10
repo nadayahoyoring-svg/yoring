@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>쵸요링 오늘 언제옴? • 일일 일정 생성기</title>
+  <title>쵸요링 언제옴? • 일정 생성기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg-outer: #0d0a12;
-      --panel-bg: #171320;
+      --panel-bg: #16121e;
       --lavender: #c996ff;
       --lavender-bright: #e4c4ff;
       --lavender-deep: #9664ff;
@@ -32,10 +32,8 @@
       background-color: var(--bg-outer);
       background-image:
         linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        radial-gradient(circle at 15% 20%, rgba(168, 108, 255, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(243, 166, 210, 0.12) 0%, transparent 45%);
-      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text-white);
       font-family: 'Noto Sans KR', sans-serif;
       min-height: 100vh;
@@ -46,65 +44,11 @@
       align-items: center;
     }
 
-    /* 카드 바깥 배경 멘헤라 장식 레이어 (PNG/GIF 저장 시 미포함) */
-    .menhera-bg-decor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .bg-deco-left-top {
-      position: absolute;
-      top: 40px;
-      left: 18px;
-      width: 240px;
-      height: 360px;
-      opacity: 0.9;
-    }
-
-    .bg-deco-right-top {
-      position: absolute;
-      top: 40px;
-      right: 18px;
-      width: 240px;
-      height: 380px;
-      opacity: 0.9;
-    }
-
-    .bg-deco-left-bottom {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      width: 280px;
-      height: 280px;
-      opacity: 0.92;
-    }
-
-    .bg-deco-right-bottom {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      width: 280px;
-      height: 280px;
-      opacity: 0.92;
-    }
-
-    @media (max-width: 1120px) {
-      .bg-deco-left-top, .bg-deco-right-top,
-      .bg-deco-left-bottom, .bg-deco-right-bottom {
-        opacity: 0.35;
-        transform: scale(0.8);
-      }
-    }
-
     /* 상단 웹 헤더 바 */
     .top-navbar {
       width: 100%;
-      background: rgba(16, 12, 23, 0.92);
-      border-bottom: 1px solid rgba(201, 150, 255, 0.22);
-      backdrop-filter: blur(8px);
+      background: #14101c;
+      border-bottom: 1.5px solid rgba(201, 150, 255, 0.25);
       padding: 12px 24px;
       display: flex;
       align-items: center;
@@ -115,11 +59,11 @@
 
     .top-navbar-inner {
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -150,27 +94,78 @@
       min-height: 18px;
     }
 
+    /* 일일 / 주간 페이지 전환 탭 */
+    .page-switch-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 4;
+    }
+
+    .page-tab-btn {
+      background: #171321;
+      color: #d8c8eb;
+      border: 1.5px solid rgba(201, 150, 255, 0.35);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-tab-btn.active {
+      background: #9d68e8;
+      color: #ffffff;
+      border-color: #e4c4ff;
+    }
+
+    .new-badge {
+      background: #f3a6d2;
+      color: #161020;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
     /* 메인 컨테이너 */
     .main-container {
       width: 100%;
-      max-width: 980px;
-      padding: 22px 16px 48px;
+      max-width: 1020px;
+      padding: 18px 16px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       position: relative;
       z-index: 3;
+    }
+
+    .page-section {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .page-section.active {
+      display: flex;
     }
 
     /* 상단 컨트롤 바 */
     .control-bar {
       width: 100%;
-      background: rgba(24, 19, 34, 0.94);
-      border: 1.5px solid rgba(201, 150, 255, 0.36);
+      background: #171321;
+      border: 1.5px solid rgba(201, 150, 255, 0.4);
       border-radius: 16px;
       padding: 14px 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(201, 150, 255, 0.12);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -182,17 +177,16 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(16, 13, 24, 0.8);
-      border: 1.5px dashed rgba(201, 150, 255, 0.45);
+      background: #110d19;
+      border: 1.5px dashed rgba(201, 150, 255, 0.5);
       border-radius: 12px;
       padding: 8px 12px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .img-upload-box:hover {
       border-color: var(--lavender);
-      background: rgba(201, 150, 255, 0.08);
+      background: #1b1528;
     }
 
     .upload-text {
@@ -217,7 +211,7 @@
       border-radius: 6px;
       object-fit: cover;
       background: #272035;
-      border: 1px solid rgba(201, 150, 255, 0.4);
+      border: 1px solid rgba(201, 150, 255, 0.45);
     }
 
     .pos-btns {
@@ -272,9 +266,9 @@
     }
 
     .styled-input {
-      background: #120e1a;
+      background: #110d19;
       color: #fff;
-      border: 1px solid rgba(201, 150, 255, 0.35);
+      border: 1px solid rgba(201, 150, 255, 0.38);
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 13px;
@@ -287,7 +281,6 @@
       border-color: var(--lavender);
     }
 
-    /* 휴방 토글 스위치 */
     .toggle-wrap {
       display: flex;
       align-items: center;
@@ -313,7 +306,7 @@
       inset: 0;
       background-color: #2c243b;
       border: 1px solid rgba(201, 150, 255, 0.4);
-      transition: 0.25s;
+      transition: 0.2s;
       border-radius: 999px;
     }
 
@@ -325,7 +318,7 @@
       left: 3px;
       bottom: 3px;
       background-color: #ffffff;
-      transition: 0.25s;
+      transition: 0.2s;
       border-radius: 50%;
     }
 
@@ -367,37 +360,35 @@
     }
 
     .btn-png {
-      background: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+      background: #9333ea;
       color: #ffffff;
-      border: none;
+      border: 1.5px solid #d8b4fe;
       padding: 9px 14px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       font-family: 'Noto Sans KR', sans-serif;
-      box-shadow: 0 0 16px rgba(192, 132, 252, 0.4);
     }
 
     .btn-png:hover {
-      filter: brightness(1.1);
+      background: #7e22ce;
     }
 
     .btn-gif {
-      background: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
+      background: #db2777;
       color: #ffffff;
-      border: none;
+      border: 1.5px solid #f9a8d4;
       padding: 9px 14px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       font-family: 'Noto Sans KR', sans-serif;
-      box-shadow: 0 0 16px rgba(244, 114, 182, 0.38);
     }
 
     .btn-gif:hover:not(:disabled) {
-      filter: brightness(1.1);
+      background: #be185d;
     }
 
     .btn-gif:disabled, .btn-png:disabled {
@@ -405,17 +396,15 @@
       cursor: not-allowed;
     }
 
-    /* 중앙 3:4 단일 방송 일정 카드 (PNG/GIF 저장 대상 영역) */
+    /* 중앙 3:4 일일 일정 카드 (PNG/GIF 저장 대상) */
     .poster-wrapper {
       width: 100%;
-      max-width: 470px;
+      max-width: 490px;
       aspect-ratio: 3 / 4;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow:
-        0 24px 65px rgba(0, 0, 0, 0.85),
-        0 0 34px rgba(201, 150, 255, 0.28);
-      border: 1.5px solid rgba(201, 150, 255, 0.52);
+      border: 2px solid #c996ff;
+      background: #181322;
     }
 
     #schedule-card-export {
@@ -424,9 +413,8 @@
       background:
         linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.25) 0%, transparent 55%),
-        linear-gradient(180deg, #181322 0%, #100d17 100%);
-      background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+        #181322;
+      background-size: 24px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -434,13 +422,14 @@
       user-select: none;
     }
 
-    /* 상단 타이틀 영역 */
+    /* 상단 타이틀 & 멘헤라 장식 레이어 */
     .card-top-header {
-      padding: 16px 16px 12px;
+      padding: 18px 18px 12px;
       text-align: center;
       position: relative;
-      z-index: 3;
-      background: linear-gradient(180deg, rgba(28, 21, 39, 0.95) 0%, rgba(20, 15, 29, 0.85) 100%);
+      z-index: 4;
+      background: #1c1628;
+      border-bottom: 1.5px solid rgba(201, 150, 255, 0.45);
     }
 
     .title-with-ears {
@@ -448,24 +437,21 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      gap: 6px;
+      gap: 8px;
     }
 
     .ear-svg {
-      width: 26px;
+      width: 28px;
       height: 22px;
-      filter: drop-shadow(0 0 6px rgba(201, 150, 255, 0.7));
     }
 
     .card-main-title {
-      font-size: clamp(27px, 5.6vw, 35px);
+      font-size: clamp(28px, 5.8vw, 36px);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.15;
-      background: linear-gradient(180deg, #ffffff 20%, #e4c4ff 70%, #b57aff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 12px rgba(181, 122, 255, 0.55));
+      color: #f3e8ff;
+      -webkit-text-stroke: 1px #241936;
     }
 
     .card-sub-date {
@@ -477,13 +463,73 @@
       color: #d8c8eb;
     }
 
-    /* 중앙 메인 캐릭터 일러스트 / 움짤 영역 */
+    /* 카드 프레임 장식 (리본 크기 변주 + 우상단 두껍고 짧고 도톰한 밴드) */
+    .deco-ribbon-lg-tl {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      width: 56px;
+      height: 44px;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .deco-band-thick-tr {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      width: 44px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .deco-ribbon-sm-bl {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      width: 26px;
+      height: 20px;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .deco-ribbon-md-br {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      width: 40px;
+      height: 30px;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .deco-pin-mid-left {
+      position: absolute;
+      top: 52%;
+      left: 6px;
+      width: 22px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .deco-band-mid-right {
+      position: absolute;
+      top: 48%;
+      right: 6px;
+      width: 28px;
+      height: 16px;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* 중앙 메인 일러스트 / GIF 영역 */
     .card-art-area {
       width: 100%;
-      height: 49%;
+      height: 48%;
       position: relative;
-      background: #e9e7ec;
-      border-top: 1.5px solid rgba(201, 150, 255, 0.55);
+      background: #efedf2;
       border-bottom: 1.5px solid rgba(201, 150, 255, 0.55);
       overflow: hidden;
       cursor: pointer;
@@ -505,7 +551,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: radial-gradient(circle at center, #261e34 0%, #14101c 100%);
+      background: #231c31;
       color: #e9d5ff;
       text-align: center;
       padding: 16px;
@@ -521,7 +567,7 @@
 
     .art-empty-guide span {
       font-size: 11.5px;
-      color: #a99bb8;
+      color: #b7a8c7;
     }
 
     /* 하단 단일 일정 박스 + 공지 */
@@ -538,10 +584,9 @@
 
     .inner-schedule-box {
       width: 100%;
-      margin-top: -22px;
-      background: linear-gradient(165deg, rgba(30, 24, 42, 0.93) 0%, rgba(18, 14, 26, 0.97) 100%);
-      backdrop-filter: blur(8px);
-      border: 1.6px solid rgba(201, 150, 255, 0.72);
+      margin-top: -18px;
+      background: #1a1526;
+      border: 1.8px solid #c996ff;
       border-radius: 16px;
       padding: 14px 18px 16px;
       position: relative;
@@ -551,74 +596,22 @@
       justify-content: center;
       text-align: center;
       gap: 6px;
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.75),
-        0 0 22px rgba(201, 150, 255, 0.26),
-        inset 0 0 18px rgba(201, 150, 255, 0.1);
     }
 
     .inner-schedule-box.is-off {
-      border-color: rgba(255, 107, 139, 0.85);
+      border-color: var(--off-rose);
       background:
         repeating-linear-gradient(
           -45deg,
-          rgba(255, 107, 139, 0.08) 0px,
-          rgba(255, 107, 139, 0.08) 10px,
-          rgba(22, 15, 24, 0.97) 10px,
-          rgba(22, 15, 24, 0.97) 20px
+          rgba(255, 107, 139, 0.1) 0px,
+          rgba(255, 107, 139, 0.1) 10px,
+          #1b1320 10px,
+          #1b1320 20px
         );
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.75),
-        0 0 22px rgba(255, 107, 139, 0.28);
     }
 
     .inner-schedule-box.is-off .time-highlight {
       color: #ff8fa8;
-    }
-
-    .corner-stitch-tl {
-      position: absolute;
-      top: -6px;
-      left: 10px;
-      width: 44px;
-      height: 28px;
-      pointer-events: none;
-    }
-
-    .corner-ribbon-tr {
-      position: absolute;
-      top: -10px;
-      right: 10px;
-      width: 38px;
-      height: 28px;
-      pointer-events: none;
-    }
-
-    .corner-pin-bl {
-      position: absolute;
-      bottom: 8px;
-      left: 12px;
-      width: 28px;
-      height: 28px;
-      pointer-events: none;
-    }
-
-    .corner-pin-br {
-      position: absolute;
-      top: 38%;
-      right: 10px;
-      width: 24px;
-      height: 24px;
-      pointer-events: none;
-    }
-
-    .corner-stitch-br {
-      position: absolute;
-      bottom: -6px;
-      right: 14px;
-      width: 44px;
-      height: 26px;
-      pointer-events: none;
     }
 
     .box-date-line {
@@ -635,7 +628,6 @@
       font-weight: 900;
       color: var(--lavender-bright);
       letter-spacing: 0.03em;
-      text-shadow: 0 0 14px rgba(201, 150, 255, 0.55);
     }
 
     .program-main-text {
@@ -656,8 +648,8 @@
 
     .bottom-notice-bar {
       width: 100%;
-      background: rgba(22, 17, 31, 0.92);
-      border: 1px solid rgba(201, 150, 255, 0.35);
+      background: #161120;
+      border: 1px solid rgba(201, 150, 255, 0.38);
       border-radius: 8px;
       padding: 6px 10px;
       text-align: center;
@@ -676,6 +668,107 @@
       font-weight: 900;
     }
 
+    /* 주간 일정표 페이지 (이미지 없는 깔끔한 주간 보드) */
+    .weekly-board-wrapper {
+      width: 100%;
+      max-width: 960px;
+      background: #181322;
+      border: 2px solid #c996ff;
+      border-radius: 20px;
+      padding: 22px;
+      position: relative;
+    }
+
+    #weekly-card-export {
+      background:
+        linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px),
+        #181322;
+      background-size: 24px 24px;
+      border: 1.5px solid rgba(201, 150, 255, 0.45);
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+    }
+
+    .weekly-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .weekly-main-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: #f3e8ff;
+    }
+
+    .weekly-sub-range {
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d8c8eb;
+    }
+
+    .weekly-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .weekly-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .weekly-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .day-card {
+      background: #130f1b;
+      border: 1.5px solid rgba(201, 150, 255, 0.45);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      min-height: 155px;
+      justify-content: center;
+    }
+
+    .day-card-date {
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #d8b4fe;
+    }
+
+    .day-card-time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .day-card-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #f3e8ff;
+      word-break: keep-all;
+    }
+
+    .day-card-sub {
+      font-size: 12px;
+      color: #b7a8c7;
+      word-break: keep-all;
+    }
+
     [contenteditable="true"]:focus {
       outline: 1.5px dashed var(--lavender);
       background: rgba(201, 150, 255, 0.14);
@@ -686,204 +779,264 @@
 </head>
 <body>
 
-  <!-- 카드 바깥 배경 멘헤라 장식 SVG들 -->
-  <div class="menhera-bg-decor" aria-hidden="true">
-    <svg class="bg-deco-left-top" viewBox="0 0 240 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55 0V320" stroke="#7E6B99" stroke-width="4" stroke-dasharray="10 6"/>
-      <path d="M55 0V320" stroke="#C996FF" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.6"/>
-      <path d="M55 68L16 42C10 56 10 74 16 88L55 68Z" fill="#5B427A" stroke="#181222" stroke-width="3"/>
-      <path d="M55 68L94 42C100 56 100 74 94 88L55 68Z" fill="#5B427A" stroke="#181222" stroke-width="3"/>
-      <path d="M46 76L24 148L38 142L52 80" fill="#4A3566" stroke="#181222" stroke-width="2.5"/>
-      <path d="M64 76L86 148L72 142L58 80" fill="#4A3566" stroke="#181222" stroke-width="2.5"/>
-      <circle cx="55" cy="68" r="9" fill="#8B68B8" stroke="#181222" stroke-width="3"/>
-      <rect x="41" y="185" width="28" height="44" rx="4" fill="#3B334A" stroke="#C996FF" stroke-width="2"/>
-      <rect x="49" y="198" width="12" height="18" rx="2" fill="#14101D" stroke="#C996FF" stroke-width="1.5"/>
-      <path d="M135 125L175 100" stroke="#C084FC" stroke-width="3" stroke-linecap="round"/>
-      <path d="M138 112L146 128M150 105L158 121M162 98L170 114" stroke="#E9D5FF" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M115 215L119 225L129 229L119 233L115 243L111 233L101 229L111 225Z" fill="#C996FF" opacity="0.65"/>
-    </svg>
-
-    <svg class="bg-deco-right-top" viewBox="0 0 240 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M185 0V330" stroke="#7E6B99" stroke-width="4" stroke-dasharray="10 6"/>
-      <path d="M185 68L146 42C140 56 140 74 146 88L185 68Z" fill="#2A2238" stroke="#9D75CB" stroke-width="2.2"/>
-      <path d="M185 68L224 42C230 56 230 74 224 88L185 68Z" fill="#2A2238" stroke="#9D75CB" stroke-width="2.2"/>
-      <path d="M176 76L154 148L168 142L182 80" fill="#221B2E" stroke="#9D75CB" stroke-width="2"/>
-      <path d="M194 76L216 148L202 142L188 80" fill="#221B2E" stroke="#9D75CB" stroke-width="2"/>
-      <circle cx="185" cy="68" r="9" fill="#3B2F50" stroke="#C996FF" stroke-width="2.2"/>
-      <path d="M185 215V265M168 232H202" stroke="#D8B4FE" stroke-width="5" stroke-linecap="round"/>
-      <path d="M185 215V265M168 232H202" stroke="#241C33" stroke-width="2" stroke-linecap="round"/>
-      <path d="M90 120C90 112 78 112 78 121C78 130 90 138 90 138C90 138 102 130 102 121C102 112 90 112 90 120Z" stroke="#C996FF" stroke-width="2.4" fill="rgba(201,150,255,0.1)"/>
-      <rect x="195" y="160" width="32" height="10" rx="5" transform="rotate(55 195 160)" stroke="#D8B4FE" stroke-width="2.2"/>
-    </svg>
-
-    <svg class="bg-deco-left-bottom" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 120L190 280" stroke="#7E6B99" stroke-width="4.5" stroke-dasharray="11 6"/>
-      <path d="M0 165L140 280" stroke="#62517A" stroke-width="4" stroke-dasharray="11 6"/>
-      <g transform="rotate(-28 65 175)">
-        <rect x="20" y="158" width="90" height="34" rx="14" fill="#B695E8" stroke="#1B1426" stroke-width="2.8"/>
-        <rect x="50" y="162" width="30" height="26" rx="4" fill="#D9C4FA" stroke="#1B1426" stroke-width="2"/>
-      </g>
-      <path d="M128 212C128 202 112 202 112 214C112 226 128 238 128 238L125 225L131 219L128 212Z" fill="#A855F7" stroke="#F3E8FF" stroke-width="2"/>
-      <path d="M133 212C133 202 149 202 149 214C149 226 133 238 133 238L130 225L136 219L133 212Z" fill="#EC4899" stroke="#F3E8FF" stroke-width="2"/>
-      <rect x="25" y="85" width="36" height="11" rx="5.5" transform="rotate(42 25 85)" stroke="#E9D5FF" stroke-width="2.4"/>
-    </svg>
-
-    <svg class="bg-deco-right-bottom" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M280 120L90 280" stroke="#7E6B99" stroke-width="4.5" stroke-dasharray="11 6"/>
-      <g transform="rotate(-32 210 185)">
-        <rect x="165" y="168" width="90" height="34" rx="14" fill="#B695E8" stroke="#1B1426" stroke-width="2.8"/>
-        <rect x="195" y="172" width="30" height="26" rx="4" fill="#D9C4FA" stroke="#1B1426" stroke-width="2"/>
-      </g>
-      <g transform="rotate(32 210 185)">
-        <rect x="165" y="168" width="90" height="34" rx="14" fill="#F4B8D8" stroke="#1B1426" stroke-width="2.8"/>
-        <rect x="195" y="172" width="30" height="26" rx="4" fill="#FCE7F3" stroke="#1B1426" stroke-width="2"/>
-      </g>
-      <path d="M145 225C145 214 127 214 127 227C127 240 145 252 145 252C145 252 163 240 163 227C163 214 145 214 145 225Z" stroke="#E879F9" stroke-width="2.5" stroke-dasharray="4 3"/>
-    </svg>
-  </div>
-
   <!-- 웹 상단 헤더 -->
   <header class="top-navbar">
     <div class="top-navbar-inner">
       <div class="app-title">
-        <span>🔮 쵸요링 오늘 언제옴? • 일일 일정 생성기</span>
-        <span class="live-chip">v1.4 Live</span>
+        <span>🔮 쵸요링 언제옴? • 일정 생성기</span>
+        <span class="live-chip">v1.6 Flat</span>
       </div>
       <div class="status-msg" id="status-msg"></div>
     </div>
   </header>
 
+  <!-- 일일 / 주간 페이지 전환 버튼 -->
+  <nav class="page-switch-bar" aria-label="일정표 페이지 전환">
+    <button type="button" class="page-tab-btn active" id="tab-daily" onclick="switchPage('daily')">
+      📅 일일 일정표
+    </button>
+    <button type="button" class="page-tab-btn" id="tab-weekly" onclick="switchPage('weekly')">
+      🗓️ 주간 일정표 <span class="new-badge">NEW</span>
+    </button>
+  </nav>
+
   <!-- 메인 작업 공간 -->
   <main class="main-container">
-    <!-- 상단 컨트롤 패널 -->
-    <section class="control-bar" aria-label="일정 편집 도구">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <div class="img-upload-box" id="upload-trigger" title="이미지 또는 움짤(GIF)을 클릭하거나 드래그해서 교체">
-          <div class="upload-text">
-            <strong>🖼️ 이미지 / GIF 교체</strong>
-            <span>(파일 선택 / 드래그)</span>
+
+    <!-- 1. 일일 일정표 페이지 -->
+    <section class="page-section active" id="page-daily">
+      <section class="control-bar" aria-label="일일 일정 편집 도구">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="img-upload-box" id="upload-trigger" title="이미지 또는 움짤(GIF)을 클릭하거나 드래그해서 교체">
+            <div class="upload-text">
+              <strong>🖼️ 이미지 / GIF 교체</strong>
+              <span>(파일 선택 / 드래그)</span>
+            </div>
+            <img id="mini-thumb" class="thumb-preview" alt="미리보기" />
           </div>
-          <img id="mini-thumb" class="thumb-preview" alt="미리보기" />
+          <div class="pos-btns">
+            <button type="button" class="mini-btn" id="btn-move-up" title="이미지 위로">▲</button>
+            <button type="button" class="mini-btn" id="btn-move-down" title="이미지 아래로">▼</button>
+          </div>
+          <input type="file" id="file-input" accept="image/*" style="display:none" />
         </div>
-        <div class="pos-btns">
-          <button type="button" class="mini-btn" id="btn-move-up" title="이미지 위로">▲</button>
-          <button type="button" class="mini-btn" id="btn-move-down" title="이미지 아래로">▼</button>
+
+        <div class="fields-area">
+          <div class="fields-row">
+            <div class="field-item">
+              <label for="input-date">📅 날짜</label>
+              <input type="date" id="input-date" class="styled-input" />
+            </div>
+
+            <div class="field-item">
+              <label for="input-time">🕒 방송 시간</label>
+              <input type="time" id="input-time" class="styled-input" value="11:22" />
+            </div>
+
+            <div class="field-item">
+              <label for="toggle-off">💤 휴방(OFF) 모드</label>
+              <div class="toggle-wrap">
+                <label class="switch">
+                  <input type="checkbox" id="toggle-off" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="tip-line">
+            💡 기본 방송 시간 11:22 · 기본 방송명 '저스트 채팅' 적용! 카드 글씨를 직접 눌러 수정할 수 있습니다.
+          </div>
         </div>
-        <input type="file" id="file-input" accept="image/*" style="display:none" />
-      </div>
 
-      <div class="fields-area">
-        <div class="fields-row">
-          <div class="field-item">
-            <label for="input-date">📅 날짜</label>
-            <input type="date" id="input-date" class="styled-input" />
+        <div class="action-btns">
+          <button type="button" class="btn-save-local" id="btn-save-state">💾 현재 설정 저장</button>
+          <button type="button" class="btn-png" id="btn-png" onclick="exportDailyPNG()">📥 PNG 다운</button>
+          <button type="button" class="btn-gif" id="btn-gif" onclick="exportDailyGIF()">🎞️ GIF 다운</button>
+        </div>
+      </section>
+
+      <!-- 중앙 3:4 일일 일정 카드 -->
+      <section class="poster-wrapper">
+        <div id="schedule-card-export">
+          <!-- 좌상단 큰 리본 -->
+          <svg class="deco-ribbon-lg-tl" viewBox="0 0 64 50" fill="none">
+            <path d="M30 22L8 8C4 16 4 26 8 34L30 22Z" fill="#231c31" stroke="#c996ff" stroke-width="2.2"/>
+            <path d="M30 22L52 8C56 16 56 26 52 34L30 22Z" fill="#9d68e8" stroke="#231c31" stroke-width="2.2"/>
+            <path d="M25 27L12 47L21 44L30 29" fill="#c996ff" stroke="#231c31" stroke-width="2"/>
+            <path d="M35 27L46 46L37 43L30 29" fill="#f3a6d2" stroke="#231c31" stroke-width="2"/>
+            <circle cx="30" cy="22" r="6" fill="#f3e8ff" stroke="#231c31" stroke-width="2.2"/>
+          </svg>
+
+          <!-- 우상단 두껍고 짧고 도톰한 멘헤라 밴드 -->
+          <svg class="deco-band-thick-tr" viewBox="0 0 52 32" fill="none">
+            <g transform="rotate(24 26 16)">
+              <rect x="3" y="4" width="46" height="24" rx="11" fill="#f7c8dc" stroke="#231c31" stroke-width="2.4"/>
+              <rect x="15" y="4" width="22" height="24" rx="4" fill="#fde8f0" stroke="#231c31" stroke-width="2"/>
+              <circle cx="22" cy="12" r="1.6" fill="#d97aa6"/>
+              <circle cx="30" cy="12" r="1.6" fill="#d97aa6"/>
+              <circle cx="22" cy="20" r="1.6" fill="#d97aa6"/>
+              <circle cx="30" cy="20" r="1.6" fill="#d97aa6"/>
+            </g>
+          </svg>
+
+          <!-- 좌측 중앙 옷핀 -->
+          <svg class="deco-pin-mid-left" viewBox="0 0 28 32" fill="none">
+            <rect x="6" y="6" width="8" height="20" rx="4" transform="rotate(-12 6 6)" stroke="#e4c4ff" stroke-width="2.2"/>
+          </svg>
+
+          <!-- 우측 중앙 도톰한 미니 밴드 -->
+          <svg class="deco-band-mid-right" viewBox="0 0 34 20" fill="none">
+            <g transform="rotate(-18 17 10)">
+              <rect x="2" y="3" width="30" height="14" rx="6.5" fill="#d8b4fe" stroke="#231c31" stroke-width="2"/>
+              <rect x="11" y="3" width="12" height="14" rx="2.5" fill="#f3e8ff" stroke="#231c31" stroke-width="1.6"/>
+            </g>
+          </svg>
+
+          <!-- 좌하단 작은 리본 -->
+          <svg class="deco-ribbon-sm-bl" viewBox="0 0 32 24" fill="none">
+            <path d="M16 12L5 5C3 9 3 15 5 19L16 12Z" fill="#f3a6d2" stroke="#231c31" stroke-width="1.8"/>
+            <path d="M16 12L27 5C29 9 29 15 27 19L16 12Z" fill="#f3a6d2" stroke="#231c31" stroke-width="1.8"/>
+            <circle cx="16" cy="12" r="3" fill="#ffffff" stroke="#231c31" stroke-width="1.6"/>
+          </svg>
+
+          <!-- 우하단 중간 크기 리본 -->
+          <svg class="deco-ribbon-md-br" viewBox="0 0 48 36" fill="none">
+            <path d="M24 17L7 6C4 12 4 22 7 28L24 17Z" fill="#c996ff" stroke="#231c31" stroke-width="2"/>
+            <path d="M24 17L41 6C44 12 44 22 41 28L24 17Z" fill="#c996ff" stroke="#231c31" stroke-width="2"/>
+            <path d="M20 21L13 33L20 31L24 23" fill="#9d68e8" stroke="#231c31" stroke-width="1.8"/>
+            <path d="M28 21L35 33L28 31L24 23" fill="#9d68e8" stroke="#231c31" stroke-width="1.8"/>
+            <circle cx="24" cy="17" r="4.5" fill="#f3e8ff" stroke="#231c31" stroke-width="2"/>
+          </svg>
+
+          <!-- 상단 타이틀 -->
+          <div class="card-top-header">
+            <div class="title-with-ears">
+              <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
+                <path d="M4 22L10 3L25 18" stroke="#e4c4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h1 class="card-main-title" contenteditable="true">쵸요링 언제옴?</h1>
+              <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
+                <path d="M24 22L18 3L3 18" stroke="#e4c4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-sub-date" id="header-date-line" contenteditable="true">
+              TODAY'S BROADCAST • 12.10 THURSDAY [목요일]
+            </div>
           </div>
 
-          <div class="field-item">
-            <label for="input-time">🕒 방송 시간</label>
-            <input type="time" id="input-time" class="styled-input" value="11:22" />
+          <!-- 중앙 메인 일러스트 / GIF 영역 -->
+          <div class="card-art-area" id="art-dropzone" title="클릭하거나 이미지/GIF를 드래그해 교체">
+            <img id="main-art-img" alt="쵸요링 메인 일러스트" />
+            <div class="art-empty-guide" id="art-empty-guide">
+              <strong>🖼️ 여기를 클릭해 오늘의 쵸요링 이미지·움짤 넣기</strong>
+              <span>상단 '이미지 / GIF 교체' 버튼 또는 파일 드래그 앤 드롭</span>
+            </div>
           </div>
 
-          <div class="field-item">
-            <label for="toggle-off">💤 휴방(OFF) 모드</label>
-            <div class="toggle-wrap">
-              <label class="switch">
-                <input type="checkbox" id="toggle-off" />
-                <span class="slider"></span>
-              </label>
+          <!-- 하단 일정 박스 & 공지 -->
+          <div class="card-bottom-area">
+            <div class="inner-schedule-box" id="inner-schedule-box">
+              <div class="box-date-line" id="box-date-line" contenteditable="true">
+                TODAY • 12.10 목요일 ♡
+              </div>
+
+              <div class="time-highlight" id="box-time-text" contenteditable="true">
+                [ 11:22 ]
+              </div>
+
+              <div class="program-main-text" id="program-main-text" contenteditable="true">
+                저스트 채팅
+              </div>
+
+              <div class="program-sub-text" id="program-sub-text" contenteditable="true">
+                (신작 게임 탐방)
+              </div>
+            </div>
+
+            <div class="bottom-notice-bar">
+              <span class="notice-purple" contenteditable="true">NOTICE • CHZZK</span>
+              <span>|</span>
+              <span contenteditable="true">생방송 알림 및 일정 변경은 치지직 공지 확인</span>
             </div>
           </div>
         </div>
-        <div class="tip-line">
-          💡 기본 방송 시간 11:22 · 기본 방송명 '저스트 채팅' 적용됨! 이미지/GIF와 텍스트를 자유롭게 수정하세요.
-        </div>
-      </div>
-
-      <div class="action-btns">
-        <button type="button" class="btn-save-local" id="btn-save-state">💾 현재 설정 저장</button>
-        <button type="button" class="btn-png" id="btn-png" onclick="exportCardPNG()">📥 PNG 다운</button>
-        <button type="button" class="btn-gif" id="btn-gif" onclick="exportCardGIF()">🎞️ GIF 다운</button>
-      </div>
+      </section>
     </section>
 
-    <!-- 중앙 3:4 단일 방송 일정 카드 (PNG/GIF로 저장되는 영역) -->
-    <section class="poster-wrapper">
-      <div id="schedule-card-export">
-        <!-- 상단 타이틀 -->
-        <div class="card-top-header">
-          <div class="title-with-ears">
-            <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
-              <path d="M4 22L10 3L25 18" stroke="#D8B4FE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M9 18L12 9L19 16" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <h1 class="card-main-title" contenteditable="true">쵸요링 오늘 언제옴?</h1>
-            <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
-              <path d="M24 22L18 3L3 18" stroke="#D8B4FE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M19 18L16 9L9 16" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
+    <!-- 2. 주간 일정표 페이지 (이미지 없이 깔끔한 주간 보드) -->
+    <section class="page-section" id="page-weekly">
+      <section class="control-bar" aria-label="주간 일정 저장 도구">
+        <div class="fields-area">
+          <div class="fields-row">
+            <div class="field-item">
+              <label for="weekly-start-date">📅 주간 시작일 (월요일 기준)</label>
+              <input type="date" id="weekly-start-date" class="styled-input" />
+            </div>
           </div>
-          <div class="card-sub-date" id="header-date-line" contenteditable="true">
-            TODAY'S BROADCAST • 12.10 THURSDAY [목요일]
+          <div class="tip-line">
+            💡 각 요일 박스의 시간·제목·설명을 직접 클릭해 수정한 뒤 PNG 또는 GIF로 저장하세요.
           </div>
         </div>
 
-        <!-- 중앙 메인 일러스트 / GIF 영역 -->
-        <div class="card-art-area" id="art-dropzone" title="클릭하거나 이미지/GIF를 드래그해 교체">
-          <img id="main-art-img" alt="쵸요링 메인 일러스트" />
-          <div class="art-empty-guide" id="art-empty-guide">
-            <strong>🖼️ 여기를 클릭해 오늘의 쵸요링 이미지·움짤 넣기</strong>
-            <span>상단 '이미지 / GIF 교체' 버튼 또는 파일 드래그 앤 드롭</span>
-          </div>
+        <div class="action-btns">
+          <button type="button" class="btn-save-local" onclick="saveWeeklyPreset()">💾 주간 설정 저장</button>
+          <button type="button" class="btn-png" id="btn-weekly-png" onclick="exportWeeklyPNG()">📥 주간 PNG 다운</button>
+          <button type="button" class="btn-gif" id="btn-weekly-gif" onclick="exportWeeklyGIF()">🎞️ 주간 GIF 다운</button>
         </div>
+      </section>
 
-        <!-- 하단 일정 박스 & 공지 -->
-        <div class="card-bottom-area">
-          <div class="inner-schedule-box" id="inner-schedule-box">
-            <svg class="corner-stitch-tl" viewBox="0 0 48 30" fill="none">
-              <path d="M6 24L40 6" stroke="#A855F7" stroke-width="2" stroke-linecap="round"/>
-              <path d="M11 16L16 24M20 11L25 19M29 6L34 14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-
-            <svg class="corner-ribbon-tr" viewBox="0 0 42 30" fill="none">
-              <path d="M21 15L6 6C4 12 4 18 6 24L21 15Z" fill="#B57AFF" stroke="#181222" stroke-width="2"/>
-              <path d="M21 15L36 6C38 12 38 18 36 24L21 15Z" fill="#B57AFF" stroke="#181222" stroke-width="2"/>
-              <circle cx="21" cy="15" r="4.5" fill="#F3E8FF" stroke="#181222" stroke-width="2"/>
-            </svg>
-
-            <svg class="corner-pin-bl" viewBox="0 0 32 32" fill="none">
-              <rect x="6" y="14" width="20" height="7" rx="3.5" transform="rotate(38 6 14)" stroke="#D8B4FE" stroke-width="2.2"/>
-            </svg>
-
-            <svg class="corner-pin-br" viewBox="0 0 28 28" fill="none">
-              <rect x="6" y="10" width="16" height="6" rx="3" transform="rotate(-65 6 10)" stroke="#D8B4FE" stroke-width="2"/>
-            </svg>
-
-            <svg class="corner-stitch-br" viewBox="0 0 48 30" fill="none">
-              <path d="M6 24L40 6" stroke="#A855F7" stroke-width="2" stroke-linecap="round"/>
-              <path d="M11 16L16 24M20 11L25 19M29 6L34 14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-
-            <div class="box-date-line" id="box-date-line" contenteditable="true">
-              TODAY • 12.10 목요일 ♡
-            </div>
-
-            <div class="time-highlight" id="box-time-text" contenteditable="true">
-              [ 11:22 ]
-            </div>
-
-            <div class="program-main-text" id="program-main-text" contenteditable="true">
-              저스트 채팅
-            </div>
-
-            <div class="program-sub-text" id="program-sub-text" contenteditable="true">
-              (신작 게임 탐방)
+      <div class="weekly-board-wrapper">
+        <div id="weekly-card-export">
+          <div class="weekly-header">
+            <h2 class="weekly-main-title" contenteditable="true">쵸요링 주간 일정표</h2>
+            <div class="weekly-sub-range" id="weekly-range-text" contenteditable="true">
+              WEEKLY SCHEDULE • 12.11 MON - 12.17 SUN
             </div>
           </div>
 
-          <div class="bottom-notice-bar">
-            <span class="notice-purple" contenteditable="true">NOTICE • CHZZK</span>
-            <span>|</span>
-            <span contenteditable="true">생방송 알림 및 일정 변경은 치지직 공지 확인</span>
+          <div class="weekly-grid" id="weekly-grid">
+            <div class="day-card">
+              <div class="day-card-date" contenteditable="true">12.11 MON [월요일]</div>
+              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
+              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
+              <div class="day-card-sub" contenteditable="true">(소통 & 잡담)</div>
+            </div>
+            <div class="day-card">
+              <div class="day-card-date" contenteditable="true">12.12 TUE [화요일]</div>
+              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
+              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
+              <div class="day-card-sub" contenteditable="true">(게임 탐방)</div>
+            </div>
+            <div class="day-card">
+              <div class="day-card-date" contenteditable="true">12.13 WED [수요일]</div>
+              <div class="day-card-time" contenteditable="true">[ OFF ]</div>
+              <div class="day-card-title" contenteditable="true">휴방</div>
+              <div class="day-card-sub" contenteditable="true">(푹 쉬는 날)</div>
+            </div>
+            <div class="day-card">
+              <div class="day-card-date" contenteditable="true">12.14 THU [목요일]</div>
+              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
+              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
+              <div class="day-card-sub" contenteditable="true">(시청자 참여)</div>
+            </div>
+            <div class="day-card">
+              <div class="day-card-date" contenteditable="true">12.15 FRI [금요일]</div>
+              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
+              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
+              <div class="day-card-sub" contenteditable="true">(신작 플레이)</div>
+            </div>
+            <div class="day-card">
+              <div class="day-card-date" contenteditable="true">12.16 SAT [토요일]</div>
+              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
+              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
+              <div class="day-card-sub" contenteditable="true">(주말 특집)</div>
+            </div>
+            <div class="day-card">
+              <div class="day-card-date" contenteditable="true">12.17 SUN [일요일]</div>
+              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
+              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
+              <div class="day-card-sub" contenteditable="true">(주간 마무리)</div>
+            </div>
           </div>
         </div>
       </div>
@@ -914,16 +1067,23 @@
     const miniThumb = document.getElementById('mini-thumb');
     const artEmptyGuide = document.getElementById('art-empty-guide');
 
+    const weeklyStartDate = document.getElementById('weekly-start-date');
+    const weeklyRangeText = document.getElementById('weekly-range-text');
+
     let imgPosY = 22;
-    let uploadedFileType = '';
     let uploadedFileDataUrl = '';
     let gifWorkerBlobUrl = null;
 
+    function switchPage(page) {
+      document.getElementById('tab-daily').classList.toggle('active', page === 'daily');
+      document.getElementById('tab-weekly').classList.toggle('active', page === 'weekly');
+      document.getElementById('page-daily').classList.toggle('active', page === 'daily');
+      document.getElementById('page-weekly').classList.toggle('active', page === 'weekly');
+    }
+
     function getGifWorkerUrl() {
       if (gifWorkerBlobUrl) return gifWorkerBlobUrl;
-      const workerCode = `
-        importScripts("https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js");
-      `;
+      const workerCode = `importScripts("https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js");`;
       const blob = new Blob([workerCode], { type: 'application/javascript' });
       gifWorkerBlobUrl = URL.createObjectURL(blob);
       return gifWorkerBlobUrl;
@@ -940,6 +1100,9 @@
       const dd = String(now.getDate()).padStart(2, '0');
       inputDate.value = `${yyyy}-${mm}-${dd}`;
       syncDateLabels(inputDate.value);
+
+      weeklyStartDate.value = `${yyyy}-${mm}-${dd}`;
+      syncWeeklyRange(weeklyStartDate.value);
     }
 
     function syncDateLabels(dateStr) {
@@ -955,9 +1118,18 @@
       boxDateLine.textContent = `TODAY • ${mm}.${dd} ${korDay} ♡`;
     }
 
-    inputDate.addEventListener('change', (e) => {
-      syncDateLabels(e.target.value);
-    });
+    function syncWeeklyRange(startStr) {
+      if (!startStr) return;
+      const [y, m, d] = startStr.split('-').map(Number);
+      const sDt = new Date(y, m - 1, d);
+      const eDt = new Date(y, m - 1, d + 6);
+      const sFmt = `${String(sDt.getMonth() + 1).padStart(2, '0')}.${String(sDt.getDate()).padStart(2, '0')} ${ENG_DAYS[sDt.getDay()].slice(0, 3)}`;
+      const eFmt = `${String(eDt.getMonth() + 1).padStart(2, '0')}.${String(eDt.getDate()).padStart(2, '0')} ${ENG_DAYS[eDt.getDay()].slice(0, 3)}`;
+      weeklyRangeText.textContent = `WEEKLY SCHEDULE • ${sFmt} - ${eFmt}`;
+    }
+
+    inputDate.addEventListener('change', (e) => syncDateLabels(e.target.value));
+    weeklyStartDate.addEventListener('change', (e) => syncWeeklyRange(e.target.value));
 
     inputTime.addEventListener('input', (e) => {
       if (toggleOff.checked) {
@@ -985,13 +1157,10 @@
       }
     }
 
-    toggleOff.addEventListener('change', (e) => {
-      applyOffState(e.target.checked);
-    });
+    toggleOff.addEventListener('change', (e) => applyOffState(e.target.checked));
 
     function handleImageFile(file) {
       if (!file || !file.type.startsWith('image/')) return;
-      uploadedFileType = file.type;
       const reader = new FileReader();
       reader.onload = (ev) => {
         uploadedFileDataUrl = ev.target.result;
@@ -1000,9 +1169,8 @@
         artEmptyGuide.classList.add('hidden');
         try {
           localStorage.setItem('choyoring_card_art', uploadedFileDataUrl);
-          localStorage.setItem('choyoring_card_art_type', uploadedFileType);
         } catch (err) {
-          // 용량이 큰 GIF는 현재 세션에서만 유지
+          // 용량이 큰 GIF는 현재 세션에서 유지
         }
       };
       reader.readAsDataURL(file);
@@ -1044,15 +1212,22 @@
         subText: programSubText.innerHTML,
         imgPosY
       };
-      localStorage.setItem('choyoring_card_state_v2', JSON.stringify(state));
+      localStorage.setItem('choyoring_card_state_v3', JSON.stringify(state));
       if (showAlert) {
         alert(`현재 설정(방송 시간 ${state.time} / ${programMainText.textContent.trim()})이 저장되었습니다!`);
       }
     }
 
-    document.getElementById('btn-save-state').addEventListener('click', () => {
-      saveCurrentPreset(true);
-    });
+    document.getElementById('btn-save-state').addEventListener('click', () => saveCurrentPreset(true));
+
+    function saveWeeklyPreset() {
+      const cards = Array.from(document.querySelectorAll('#weekly-grid .day-card')).map((c) => c.innerHTML);
+      localStorage.setItem('choyoring_weekly_v1', JSON.stringify({
+        range: weeklyRangeText.innerHTML,
+        cards
+      }));
+      alert('주간 일정표 설정이 저장되었습니다!');
+    }
 
     function restoreState() {
       initToday();
@@ -1061,16 +1236,14 @@
       programMainText.textContent = DEFAULT_TITLE;
 
       const savedArt = localStorage.getItem('choyoring_card_art');
-      const savedArtType = localStorage.getItem('choyoring_card_art_type');
       if (savedArt) {
         uploadedFileDataUrl = savedArt;
-        uploadedFileType = savedArtType || 'image/png';
         mainArtImg.src = savedArt;
         miniThumb.src = savedArt;
         artEmptyGuide.classList.add('hidden');
       }
 
-      const savedState = localStorage.getItem('choyoring_card_state_v2');
+      const savedState = localStorage.getItem('choyoring_card_state_v3');
       if (savedState) {
         try {
           const s = JSON.parse(savedState);
@@ -1087,51 +1260,55 @@
             imgPosY = s.imgPosY;
             mainArtImg.style.objectPosition = `center ${imgPosY}%`;
           }
-        } catch (e) {
-          // 기본값 유지
-        }
+        } catch (e) {}
+      }
+
+      const savedWeekly = localStorage.getItem('choyoring_weekly_v1');
+      if (savedWeekly) {
+        try {
+          const w = JSON.parse(savedWeekly);
+          if (w.range) weeklyRangeText.innerHTML = w.range;
+          const cardEls = document.querySelectorAll('#weekly-grid .day-card');
+          if (Array.isArray(w.cards)) {
+            w.cards.forEach((html, idx) => {
+              if (cardEls[idx]) cardEls[idx].innerHTML = html;
+            });
+          }
+        } catch (e) {}
       }
     }
 
-    function exportCardPNG() {
+    function exportDailyPNG() {
       const target = document.getElementById('schedule-card-export');
       const pngBtn = document.getElementById('btn-png');
       pngBtn.disabled = true;
-      setStatus('PNG 생성 중...');
+      setStatus('일일 PNG 생성 중...');
 
-      html2canvas(target, {
-        scale: 3,
-        backgroundColor: '#120e1a',
-        useCORS: true
-      }).then((canvas) => {
-        const link = document.createElement('a');
-        const tag = (inputDate.value || 'today').replace(/-/g, '');
-        link.download = `쵸요링_오늘언제옴_${tag}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        setStatus('PNG 저장 완료!');
-        setTimeout(() => setStatus(''), 2500);
-      }).catch(() => {
-        alert('PNG 저장 중 문제가 발생했습니다. 다시 시도해 주세요.');
-        setStatus('');
-      }).finally(() => {
-        pngBtn.disabled = false;
-      });
+      html2canvas(target, { scale: 3, backgroundColor: '#181322', useCORS: true })
+        .then((canvas) => {
+          const link = document.createElement('a');
+          const tag = (inputDate.value || 'today').replace(/-/g, '');
+          link.download = `쵸요링_언제옴_${tag}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          setStatus('일일 PNG 저장 완료!');
+          setTimeout(() => setStatus(''), 2500);
+        })
+        .catch(() => {
+          alert('PNG 저장 중 문제가 발생했습니다.');
+          setStatus('');
+        })
+        .finally(() => { pngBtn.disabled = false; });
     }
 
-    async function exportCardGIF() {
+    async function exportDailyGIF() {
       const target = document.getElementById('schedule-card-export');
       const gifBtn = document.getElementById('btn-gif');
       gifBtn.disabled = true;
-      setStatus('GIF 움짤 인코딩 중...');
+      setStatus('일일 GIF 생성 중...');
 
       try {
-        const baseCanvas = await html2canvas(target, {
-          scale: 2,
-          backgroundColor: '#120e1a',
-          useCORS: true
-        });
-
+        const baseCanvas = await html2canvas(target, { scale: 2, backgroundColor: '#181322', useCORS: true });
         const width = baseCanvas.width;
         const height = baseCanvas.height;
 
@@ -1153,89 +1330,136 @@
         const artW = Math.round(artRect.width * scaleX);
         const artH = Math.round(artRect.height * scaleY);
 
-        const frameCount = 8;
+        let imgObj = null;
+        if (uploadedFileDataUrl) {
+          imgObj = new Image();
+          imgObj.src = uploadedFileDataUrl;
+          await new Promise((res) => {
+            if (imgObj.complete) return res();
+            imgObj.onload = res;
+            imgObj.onerror = res;
+          });
+        }
+
+        const frameCount = 6;
         for (let i = 0; i < frameCount; i++) {
           const frameCanvas = document.createElement('canvas');
           frameCanvas.width = width;
           frameCanvas.height = height;
           const ctx = frameCanvas.getContext('2d');
-
           ctx.drawImage(baseCanvas, 0, 0);
 
-          if (uploadedFileDataUrl) {
-            const imgObj = new Image();
-            imgObj.src = uploadedFileDataUrl;
-            await new Promise((res) => {
-              if (imgObj.complete) return res();
-              imgObj.onload = res;
-              imgObj.onerror = res;
-            });
+          if (imgObj && imgObj.naturalWidth && imgObj.naturalHeight) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(artX, artY, artW, artH);
+            ctx.clip();
 
-            if (imgObj.naturalWidth && imgObj.naturalHeight) {
-              ctx.save();
-              ctx.beginPath();
-              ctx.rect(artX, artY, artW, artH);
-              ctx.clip();
+            const phase = (i / frameCount) * Math.PI * 2;
+            const zoom = 1.0 + Math.sin(phase) * 0.015;
+            const imgRatio = imgObj.naturalWidth / imgObj.naturalHeight;
+            const boxRatio = artW / artH;
 
-              const phase = (i / frameCount) * Math.PI * 2;
-              const zoom = 1.0 + Math.sin(phase) * 0.022;
-              const imgRatio = imgObj.naturalWidth / imgObj.naturalHeight;
-              const boxRatio = artW / artH;
-
-              let drawW, drawH;
-              if (imgRatio > boxRatio) {
-                drawH = artH * zoom;
-                drawW = drawH * imgRatio;
-              } else {
-                drawW = artW * zoom;
-                drawH = drawW / imgRatio;
-              }
-
-              const drawX = artX + (artW - drawW) / 2 + Math.cos(phase) * 3;
-              const yFactor = imgPosY / 100;
-              const drawY = artY + (artH - drawH) * yFactor;
-
-              ctx.drawImage(imgObj, drawX, drawY, drawW, drawH);
-              ctx.restore();
+            let drawW, drawH;
+            if (imgRatio > boxRatio) {
+              drawH = artH * zoom;
+              drawW = drawH * imgRatio;
+            } else {
+              drawW = artW * zoom;
+              drawH = drawW / imgRatio;
             }
+
+            const drawX = artX + (artW - drawW) / 2;
+            const drawY = artY + (artH - drawH) * (imgPosY / 100);
+            ctx.drawImage(imgObj, drawX, drawY, drawW, drawH);
+            ctx.restore();
           }
 
-          const sparkleAlpha = 0.45 + 0.55 * Math.abs(Math.sin((i / frameCount) * Math.PI));
-          ctx.save();
-          ctx.fillStyle = `rgba(228, 196, 255, ${sparkleAlpha.toFixed(2)})`;
-          const sx = width * 0.82;
-          const sy = height * 0.62;
-          const r = 10 + (i % 3) * 3;
-          ctx.beginPath();
-          ctx.moveTo(sx, sy - r);
-          ctx.quadraticCurveTo(sx, sy, sx + r, sy);
-          ctx.quadraticCurveTo(sx, sy, sx, sy + r);
-          ctx.quadraticCurveTo(sx, sy, sx - r, sy);
-          ctx.quadraticCurveTo(sx, sy, sx, sy - r);
-          ctx.fill();
-          ctx.restore();
-
-          gif.addFrame(frameCanvas, { delay: 130 });
+          gif.addFrame(frameCanvas, { delay: 140 });
         }
 
         gif.on('finished', (blob) => {
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
           const tag = (inputDate.value || 'today').replace(/-/g, '');
-          link.download = `쵸요링_오늘언제옴_${tag}.gif`;
+          link.download = `쵸요링_언제옴_${tag}.gif`;
           link.href = url;
           link.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
-          setStatus('GIF 움짤 저장 완료!');
+          setStatus('일일 GIF 저장 완료!');
           setTimeout(() => setStatus(''), 2500);
           gifBtn.disabled = false;
         });
 
         gif.render();
       } catch (err) {
-        alert('GIF 생성 중 문제가 발생했습니다. 다시 시도해 주세요.');
+        alert('GIF 생성 중 문제가 발생했습니다.');
         setStatus('');
         gifBtn.disabled = false;
+      }
+    }
+
+    function exportWeeklyPNG() {
+      const target = document.getElementById('weekly-card-export');
+      const btn = document.getElementById('btn-weekly-png');
+      btn.disabled = true;
+      setStatus('주간 PNG 생성 중...');
+
+      html2canvas(target, { scale: 2.5, backgroundColor: '#181322', useCORS: true })
+        .then((canvas) => {
+          const link = document.createElement('a');
+          const tag = (weeklyStartDate.value || 'week').replace(/-/g, '');
+          link.download = `쵸요링_주간일정_${tag}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          setStatus('주간 PNG 저장 완료!');
+          setTimeout(() => setStatus(''), 2500);
+        })
+        .finally(() => { btn.disabled = false; });
+    }
+
+    async function exportWeeklyGIF() {
+      const target = document.getElementById('weekly-card-export');
+      const btn = document.getElementById('btn-weekly-gif');
+      btn.disabled = true;
+      setStatus('주간 GIF 생성 중...');
+
+      try {
+        const baseCanvas = await html2canvas(target, { scale: 2, backgroundColor: '#181322', useCORS: true });
+        const gif = new GIF({
+          workers: 2,
+          quality: 10,
+          width: baseCanvas.width,
+          height: baseCanvas.height,
+          workerScript: getGifWorkerUrl()
+        });
+
+        for (let i = 0; i < 4; i++) {
+          const c = document.createElement('canvas');
+          c.width = baseCanvas.width;
+          c.height = baseCanvas.height;
+          c.getContext('2d').drawImage(baseCanvas, 0, 0);
+          gif.addFrame(c, { delay: 180 });
+        }
+
+        gif.on('finished', (blob) => {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          const tag = (weeklyStartDate.value || 'week').replace(/-/g, '');
+          link.download = `쵸요링_주간일정_${tag}.gif`;
+          link.href = url;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          setStatus('주간 GIF 저장 완료!');
+          setTimeout(() => setStatus(''), 2500);
+          btn.disabled = false;
+        });
+
+        gif.render();
+      } catch (err) {
+        alert('주간 GIF 생성 중 문제가 발생했습니다.');
+        setStatus('');
+        btn.disabled = false;
       }
     }
 
