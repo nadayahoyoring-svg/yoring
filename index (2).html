@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쵸요링 오늘 언제옴? • 일일 일정 생성기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg-outer: #0d0a12;
+      --panel-bg: #171320;
+      --lavender: #c996ff;
+      --lavender-bright: #e4c4ff;
+      --lavender-deep: #9664ff;
+      --pink-accent: #f3a6d2;
+      --mint-chzzk: #2ef2a4;
+      --off-rose: #ff6b8b;
+      --text-white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      background-image:
+        linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 15% 20%, rgba(168, 108, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(243, 166, 210, 0.12) 0%, transparent 45%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+      color: var(--text-white);
+      font-family: 'Noto Sans KR', sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 카드 바깥 배경 멘헤라 장식 레이어 (고정 배경, PNG 저장 시 미포함) */
+    .menhera-bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-deco-left-top {
+      position: absolute;
+      top: 40px;
+      left: 18px;
+      width: 240px;
+      height: 360px;
+      opacity: 0.9;
+    }
+
+    .bg-deco-right-top {
+      position: absolute;
+      top: 40px;
+      right: 18px;
+      width: 240px;
+      height: 380px;
+      opacity: 0.9;
+    }
+
+    .bg-deco-left-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      width: 280px;
+      height: 280px;
+      opacity: 0.92;
+    }
+
+    .bg-deco-right-bottom {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 280px;
+      height: 280px;
+      opacity: 0.92;
+    }
+
+    @media (max-width: 1120px) {
+      .bg-deco-left-top, .bg-deco-right-top,
+      .bg-deco-left-bottom, .bg-deco-right-bottom {
+        opacity: 0.35;
+        transform: scale(0.8);
+      }
+    }
+
+    /* 상단 웹 헤더 바 */
+    .top-navbar {
+      width: 100%;
+      background: rgba(16, 12, 23, 0.92);
+      border-bottom: 1px solid rgba(201, 150, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .top-navbar-inner {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-chip {
+      background: rgba(46, 242, 164, 0.16);
+      border: 1px solid rgba(46, 242, 164, 0.55);
+      color: var(--mint-chzzk);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* 메인 컨테이너 */
+    .main-container {
+      width: 100%;
+      max-width: 960px;
+      padding: 22px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* 상단 컨트롤 바 */
+    .control-bar {
+      width: 100%;
+      background: rgba(24, 19, 34, 0.94);
+      border: 1.5px solid rgba(201, 150, 255, 0.36);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(201, 150, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .img-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16, 13, 24, 0.8);
+      border: 1.5px dashed rgba(201, 150, 255, 0.45);
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .img-upload-box:hover {
+      border-color: var(--lavender);
+      background: rgba(201, 150, 255, 0.08);
+    }
+
+    .upload-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .upload-text strong {
+      font-size: 13px;
+      color: #f3e8ff;
+    }
+
+    .upload-text span {
+      font-size: 11px;
+      color: #a99bb8;
+    }
+
+    .thumb-preview {
+      width: 64px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #272035;
+      border: 1px solid rgba(201, 150, 255, 0.4);
+    }
+
+    .pos-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      background: #282036;
+      color: #e9d5ff;
+      border: 1px solid rgba(201, 150, 255, 0.35);
+      border-radius: 5px;
+      width: 24px;
+      height: 20px;
+      font-size: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-btn:hover {
+      background: #3a2e4f;
+    }
+
+    .fields-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .fields-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-item label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+
+    .styled-input {
+      background: #120e1a;
+      color: #fff;
+      border: 1px solid rgba(201, 150, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .styled-input:focus {
+      border-color: var(--lavender);
+    }
+
+    /* 휴방 토글 스위치 */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      height: 32px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #2c243b;
+      border: 1px solid rgba(201, 150, 255, 0.4);
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--off-rose);
+      border-color: #ff9eb3;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .tip-line {
+      font-size: 11px;
+      color: #a99bb8;
+    }
+
+    .action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-save-local {
+      background: #231d30;
+      color: #f3e8ff;
+      border: 1px solid rgba(201, 150, 255, 0.45);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .btn-save-local:hover {
+      background: #312842;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.45);
+    }
+
+    .btn-download:hover {
+      filter: brightness(1.1);
+    }
+
+    /* 중앙 3:4 단일 방송 일정 카드 (PNG 저장 대상 영역) */
+    .poster-wrapper {
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.85),
+        0 0 34px rgba(201, 150, 255, 0.28);
+      border: 1.5px solid rgba(201, 150, 255, 0.52);
+    }
+
+    #schedule-card-export {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #181322 0%, #100d17 100%);
+      background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      user-select: none;
+    }
+
+    /* 상단 타이틀 영역 */
+    .card-top-header {
+      padding: 16px 16px 12px;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(28, 21, 39, 0.95) 0%, rgba(20, 15, 29, 0.85) 100%);
+    }
+
+    .title-with-ears {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      gap: 6px;
+    }
+
+    .ear-svg {
+      width: 26px;
+      height: 22px;
+      filter: drop-shadow(0 0 6px rgba(201, 150, 255, 0.7));
+    }
+
+    .card-main-title {
+      font-size: clamp(27px, 5.6vw, 35px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 20%, #e4c4ff 70%, #b57aff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(181, 122, 255, 0.55));
+    }
+
+    .card-sub-date {
+      margin-top: 5px;
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #d8c8eb;
+    }
+
+    /* 중앙 메인 캐릭터 일러스트 영역 */
+    .card-art-area {
+      width: 100%;
+      height: 49%;
+      position: relative;
+      background: #e9e7ec;
+      border-top: 1.5px solid rgba(201, 150, 255, 0.55);
+      border-bottom: 1.5px solid rgba(201, 150, 255, 0.55);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #main-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .art-empty-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: radial-gradient(circle at center, #261e34 0%, #14101c 100%);
+      color: #e9d5ff;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .art-empty-guide.hidden {
+      display: none;
+    }
+
+    .art-empty-guide strong {
+      font-size: 14.5px;
+    }
+
+    .art-empty-guide span {
+      font-size: 11.5px;
+      color: #a99bb8;
+    }
+
+    /* 하단 단일 일정 박스 + 공지 */
+    .card-bottom-area {
+      flex: 1;
+      padding: 0 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .inner-schedule-box {
+      width: 100%;
+      margin-top: -22px;
+      background: linear-gradient(165deg, rgba(30, 24, 42, 0.93) 0%, rgba(18, 14, 26, 0.97) 100%);
+      backdrop-filter: blur(8px);
+      border: 1.6px solid rgba(201, 150, 255, 0.72);
+      border-radius: 16px;
+      padding: 14px 18px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.75),
+        0 0 22px rgba(201, 150, 255, 0.26),
+        inset 0 0 18px rgba(201, 150, 255, 0.1);
+    }
+
+    /* 휴방(OFF) 상태일 때 카드 스타일 */
+    .inner-schedule-box.is-off {
+      border-color: rgba(255, 107, 139, 0.85);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 107, 139, 0.08) 0px,
+          rgba(255, 107, 139, 0.08) 10px,
+          rgba(22, 15, 24, 0.97) 10px,
+          rgba(22, 15, 24, 0.97) 20px
+        );
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.75),
+        0 0 22px rgba(255, 107, 139, 0.28);
+    }
+
+    .inner-schedule-box.is-off .time-highlight {
+      color: #ff8fa8;
+    }
+
+    /* 카드 모서리 멘헤라 SVG 장식 */
+    .corner-stitch-tl {
+      position: absolute;
+      top: -6px;
+      left: 10px;
+      width: 44px;
+      height: 28px;
+      pointer-events: none;
+    }
+
+    .corner-ribbon-tr {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      width: 38px;
+      height: 28px;
+      pointer-events: none;
+    }
+
+    .corner-pin-bl {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+    }
+
+    .corner-pin-br {
+      position: absolute;
+      top: 38%;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+    }
+
+    .corner-stitch-br {
+      position: absolute;
+      bottom: -6px;
+      right: 14px;
+      width: 44px;
+      height: 26px;
+      pointer-events: none;
+    }
+
+    .box-date-line {
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f3e8ff;
+      letter-spacing: 0.04em;
+    }
+
+    .time-highlight {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--lavender-bright);
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 14px rgba(201, 150, 255, 0.55);
+    }
+
+    .program-main-text {
+      font-size: 27px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      word-break: keep-all;
+    }
+
+    .program-sub-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #d8c8eb;
+      word-break: keep-all;
+    }
+
+    .bottom-notice-bar {
+      width: 100%;
+      background: rgba(22, 17, 31, 0.92);
+      border: 1px solid rgba(201, 150, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e6dcf2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .notice-purple {
+      color: var(--lavender);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 1.5px dashed var(--lavender);
+      background: rgba(201, 150, 255, 0.14);
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 카드 바깥 배경 멘헤라 장식 SVG들 -->
+  <div class="menhera-bg-decor" aria-hidden="true">
+    <!-- 좌상단 리본 + 체인 + 면도날 펜던트 + 스티치 -->
+    <svg class="bg-deco-left-top" viewBox="0 0 240 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 체인 -->
+      <path d="M55 0V320" stroke="#7E6B99" stroke-width="4" stroke-dasharray="10 6"/>
+      <path d="M55 0V320" stroke="#C996FF" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.6"/>
+      <!-- 퍼플/다크 리본 -->
+      <path d="M55 68L16 42C10 56 10 74 16 88L55 68Z" fill="#5B427A" stroke="#181222" stroke-width="3"/>
+      <path d="M55 68L94 42C100 56 100 74 94 88L55 68Z" fill="#5B427A" stroke="#181222" stroke-width="3"/>
+      <path d="M46 76L24 148L38 142L52 80" fill="#4A3566" stroke="#181222" stroke-width="2.5"/>
+      <path d="M64 76L86 148L72 142L58 80" fill="#4A3566" stroke="#181222" stroke-width="2.5"/>
+      <circle cx="55" cy="68" r="9" fill="#8B68B8" stroke="#181222" stroke-width="3"/>
+      <!-- 메탈 태그 펜던트 -->
+      <rect x="41" y="185" width="28" height="44" rx="4" fill="#3B334A" stroke="#C996FF" stroke-width="2"/>
+      <rect x="49" y="198" width="12" height="18" rx="2" fill="#14101D" stroke="#C996FF" stroke-width="1.5"/>
+      <!-- 스티치 자국 -->
+      <path d="M135 125L175 100" stroke="#C084FC" stroke-width="3" stroke-linecap="round"/>
+      <path d="M138 112L146 128M150 105L158 121M162 98L170 114" stroke="#E9D5FF" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- 반짝이 -->
+      <path d="M115 215L119 225L129 229L119 233L115 243L111 233L101 229L111 225Z" fill="#C996FF" opacity="0.65"/>
+    </svg>
+
+    <!-- 우상단 블랙 리본 + 체인 + 고딕 십자가 + 하트 -->
+    <svg class="bg-deco-right-top" viewBox="0 0 240 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M185 0V330" stroke="#7E6B99" stroke-width="4" stroke-dasharray="10 6"/>
+      <!-- 블랙 리본 -->
+      <path d="M185 68L146 42C140 56 140 74 146 88L185 68Z" fill="#2A2238" stroke="#9D75CB" stroke-width="2.2"/>
+      <path d="M185 68L224 42C230 56 230 74 224 88L185 68Z" fill="#2A2238" stroke="#9D75CB" stroke-width="2.2"/>
+      <path d="M176 76L154 148L168 142L182 80" fill="#221B2E" stroke="#9D75CB" stroke-width="2"/>
+      <path d="M194 76L216 148L202 142L188 80" fill="#221B2E" stroke="#9D75CB" stroke-width="2"/>
+      <circle cx="185" cy="68" r="9" fill="#3B2F50" stroke="#C996FF" stroke-width="2.2"/>
+      <!-- 고딕 십자가 펜던트 -->
+      <path d="M185 215V265M168 232H202" stroke="#D8B4FE" stroke-width="5" stroke-linecap="round"/>
+      <path d="M185 215V265M168 232H202" stroke="#241C33" stroke-width="2" stroke-linecap="round"/>
+      <!-- 네온 하트 -->
+      <path d="M90 120C90 112 78 112 78 121C78 130 90 138 90 138C90 138 102 130 102 121C102 112 90 112 90 120Z" stroke="#C996FF" stroke-width="2.4" fill="rgba(201,150,255,0.1)"/>
+      <!-- 옷핀 -->
+      <rect x="195" y="160" width="32" height="10" rx="5" transform="rotate(55 195 160)" stroke="#D8B4FE" stroke-width="2.2"/>
+    </svg>
+
+    <!-- 좌하단 체인 + 파스텔 퍼플 반창고 + 깨진 하트 + 옷핀 -->
+    <svg class="bg-deco-left-bottom" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 120L190 280" stroke="#7E6B99" stroke-width="4.5" stroke-dasharray="11 6"/>
+      <path d="M0 165L140 280" stroke="#62517A" stroke-width="4" stroke-dasharray="11 6"/>
+      <!-- 파스텔 라벤더 반창고 -->
+      <g transform="rotate(-28 65 175)">
+        <rect x="20" y="158" width="90" height="34" rx="14" fill="#B695E8" stroke="#1B1426" stroke-width="2.8"/>
+        <rect x="50" y="162" width="30" height="26" rx="4" fill="#D9C4FA" stroke="#1B1426" stroke-width="2"/>
+      </g>
+      <!-- 깨진 하트 -->
+      <path d="M128 212C128 202 112 202 112 214C112 226 128 238 128 238L125 225L131 219L128 212Z" fill="#A855F7" stroke="#F3E8FF" stroke-width="2"/>
+      <path d="M133 212C133 202 149 202 149 214C149 226 133 238 133 238L130 225L136 219L133 212Z" fill="#EC4899" stroke="#F3E8FF" stroke-width="2"/>
+      <!-- 옷핀 -->
+      <rect x="25" y="85" width="36" height="11" rx="5.5" transform="rotate(42 25 85)" stroke="#E9D5FF" stroke-width="2.4"/>
+    </svg>
+
+    <!-- 우하단 X자 반창고 + 빗금 하트 + 체인 -->
+    <svg class="bg-deco-right-bottom" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M280 120L90 280" stroke="#7E6B99" stroke-width="4.5" stroke-dasharray="11 6"/>
+      <!-- X자 교차 파스텔 반창고 -->
+      <g transform="rotate(-32 210 185)">
+        <rect x="165" y="168" width="90" height="34" rx="14" fill="#B695E8" stroke="#1B1426" stroke-width="2.8"/>
+        <rect x="195" y="172" width="30" height="26" rx="4" fill="#D9C4FA" stroke="#1B1426" stroke-width="2"/>
+      </g>
+      <g transform="rotate(32 210 185)">
+        <rect x="165" y="168" width="90" height="34" rx="14" fill="#F4B8D8" stroke="#1B1426" stroke-width="2.8"/>
+        <rect x="195" y="172" width="30" height="26" rx="4" fill="#FCE7F3" stroke="#1B1426" stroke-width="2"/>
+      </g>
+      <!-- 스크리블 하트 -->
+      <path d="M145 225C145 214 127 214 127 227C127 240 145 252 145 252C145 252 163 240 163 227C163 214 145 214 145 225Z" stroke="#E879F9" stroke-width="2.5" stroke-dasharray="4 3"/>
+    </svg>
+  </div>
+
+  <!-- 웹 상단 헤더 -->
+  <header class="top-navbar">
+    <div class="top-navbar-inner">
+      <div class="app-title">
+        <span>🔮 쵸요링 오늘 언제옴? • 일일 일정 생성기</span>
+        <span class="live-chip">v1.2 Live</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 작업 공간 -->
+  <main class="main-container">
+    <!-- 상단 컨트롤 패널 -->
+    <section class="control-bar" aria-label="일정 편집 도구">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="img-upload-box" id="upload-trigger" title="클릭하거나 이미지를 드래그해서 교체">
+          <div class="upload-text">
+            <strong>🖼️ 이미지 교체</strong>
+            <span>(파일 선택 / 드래그)</span>
+          </div>
+          <img id="mini-thumb" class="thumb-preview" alt="미리보기" />
+        </div>
+        <div class="pos-btns">
+          <button type="button" class="mini-btn" id="btn-move-up" title="이미지 위로">▲</button>
+          <button type="button" class="mini-btn" id="btn-move-down" title="이미지 아래로">▼</button>
+        </div>
+        <input type="file" id="file-input" accept="image/*" style="display:none" />
+      </div>
+
+      <div class="fields-area">
+        <div class="fields-row">
+          <div class="field-item">
+            <label for="input-date">📅 날짜</label>
+            <input type="date" id="input-date" class="styled-input" />
+          </div>
+
+          <div class="field-item">
+            <label for="input-time">🕒 방송 시간</label>
+            <input type="time" id="input-time" class="styled-input" value="20:00" />
+          </div>
+
+          <div class="field-item">
+            <label for="toggle-off">💤 휴방(OFF) 모드</label>
+            <div class="toggle-wrap">
+              <label class="switch">
+                <input type="checkbox" id="toggle-off" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="tip-line">
+          💡 팁: 이미지 영역을 클릭해 변경하거나 카드 내부 글씨를 직접 클릭해 수정할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="action-btns">
+        <button type="button" class="btn-save-local" id="btn-save-state">💾 현재 설정 저장</button>
+        <button type="button" class="btn-download" onclick="exportCardPNG()">📥 고화질 PNG 다운로드</button>
+      </div>
+    </section>
+
+    <!-- 중앙 3:4 단일 방송 일정 카드 (PNG로 저장되는 영역) -->
+    <section class="poster-wrapper">
+      <div id="schedule-card-export">
+        <!-- 상단 타이틀 -->
+        <div class="card-top-header">
+          <div class="title-with-ears">
+            <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
+              <path d="M4 22L10 3L25 18" stroke="#D8B4FE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 18L12 9L19 16" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h1 class="card-main-title" contenteditable="true">쵸요링 오늘 언제옴?</h1>
+            <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
+              <path d="M24 22L18 3L3 18" stroke="#D8B4FE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 18L16 9L9 16" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-sub-date" id="header-date-line" contenteditable="true">
+            TODAY'S BROADCAST • 12.10 THURSDAY [목요일]
+          </div>
+        </div>
+
+        <!-- 중앙 메인 일러스트 -->
+        <div class="card-art-area" id="art-dropzone" title="클릭하거나 이미지를 드래그해 교체">
+          <img id="main-art-img" alt="쵸요링 메인 일러스트" />
+          <div class="art-empty-guide" id="art-empty-guide">
+            <strong>🖼️ 여기를 클릭해 오늘의 쵸요링 이미지 넣기</strong>
+            <span>상단 '이미지 교체' 버튼 또는 파일 드래그 앤 드롭</span>
+          </div>
+        </div>
+
+        <!-- 하단 일정 박스 & 공지 -->
+        <div class="card-bottom-area">
+          <div class="inner-schedule-box" id="inner-schedule-box">
+            <!-- 좌상단 스티치 -->
+            <svg class="corner-stitch-tl" viewBox="0 0 48 30" fill="none">
+              <path d="M6 24L40 6" stroke="#A855F7" stroke-width="2" stroke-linecap="round"/>
+              <path d="M11 16L16 24M20 11L25 19M29 6L34 14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <!-- 우상단 리본 -->
+            <svg class="corner-ribbon-tr" viewBox="0 0 42 30" fill="none">
+              <path d="M21 15L6 6C4 12 4 18 6 24L21 15Z" fill="#B57AFF" stroke="#181222" stroke-width="2"/>
+              <path d="M21 15L36 6C38 12 38 18 36 24L21 15Z" fill="#B57AFF" stroke="#181222" stroke-width="2"/>
+              <circle cx="21" cy="15" r="4.5" fill="#F3E8FF" stroke="#181222" stroke-width="2"/>
+            </svg>
+
+            <!-- 좌하단 옷핀 -->
+            <svg class="corner-pin-bl" viewBox="0 0 32 32" fill="none">
+              <rect x="6" y="14" width="20" height="7" rx="3.5" transform="rotate(38 6 14)" stroke="#D8B4FE" stroke-width="2.2"/>
+            </svg>
+
+            <!-- 우측 중앙 작은 옷핀 -->
+            <svg class="corner-pin-br" viewBox="0 0 28 28" fill="none">
+              <rect x="6" y="10" width="16" height="6" rx="3" transform="rotate(-65 6 10)" stroke="#D8B4FE" stroke-width="2"/>
+            </svg>
+
+            <!-- 우하단 스티치 -->
+            <svg class="corner-stitch-br" viewBox="0 0 48 30" fill="none">
+              <path d="M6 24L40 6" stroke="#A855F7" stroke-width="2" stroke-linecap="round"/>
+              <path d="M11 16L16 24M20 11L25 19M29 6L34 14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="box-date-line" id="box-date-line" contenteditable="true">
+              TODAY • 12.10 목요일 ♡
+            </div>
+
+            <div class="time-highlight" id="box-time-text" contenteditable="true">
+              [ 20:00 ]
+            </div>
+
+            <div class="program-main-text" id="program-main-text" contenteditable="true">
+              정규 방송
+            </div>
+
+            <div class="program-sub-text" id="program-sub-text" contenteditable="true">
+              (신작 게임 탐방)
+            </div>
+          </div>
+
+          <div class="bottom-notice-bar">
+            <span class="notice-purple" contenteditable="true">NOTICE • CHZZK</span>
+            <span>|</span>
+            <span contenteditable="true">생방송 알림 및 일정 변경은 치지직 공지 확인</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ENG_DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    const KOR_DAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+    const inputDate = document.getElementById('input-date');
+    const inputTime = document.getElementById('input-time');
+    const toggleOff = document.getElementById('toggle-off');
+    const headerDateLine = document.getElementById('header-date-line');
+    const boxDateLine = document.getElementById('box-date-line');
+    const boxTimeText = document.getElementById('box-time-text');
+    const programMainText = document.getElementById('program-main-text');
+    const programSubText = document.getElementById('program-sub-text');
+    const innerScheduleBox = document.getElementById('inner-schedule-box');
+
+    const fileInput = document.getElementById('file-input');
+    const uploadTrigger = document.getElementById('upload-trigger');
+    const artDropzone = document.getElementById('art-dropzone');
+    const mainArtImg = document.getElementById('main-art-img');
+    const miniThumb = document.getElementById('mini-thumb');
+    const artEmptyGuide = document.getElementById('art-empty-guide');
+
+    let imgPosY = 22;
+
+    // 오늘 날짜 기본 세팅
+    function initToday() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      inputDate.value = `${yyyy}-${mm}-${dd}`;
+      syncDateLabels(inputDate.value);
+    }
+
+    function syncDateLabels(dateStr) {
+      if (!dateStr) return;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const mm = String(m).padStart(2, '0');
+      const dd = String(d).padStart(2, '0');
+      const engDay = ENG_DAYS[dt.getDay()];
+      const korDay = KOR_DAYS[dt.getDay()];
+
+      headerDateLine.textContent = `TODAY'S BROADCAST • ${mm}.${dd} ${engDay} [${korDay}]`;
+      boxDateLine.textContent = `TODAY • ${mm}.${dd} ${korDay} ♡`;
+    }
+
+    inputDate.addEventListener('change', (e) => {
+      syncDateLabels(e.target.value);
+    });
+
+    inputTime.addEventListener('input', (e) => {
+      if (toggleOff.checked) {
+        toggleOff.checked = false;
+        applyOffState(false);
+      }
+      boxTimeText.textContent = `[ ${e.target.value || '20:00'} ]`;
+    });
+
+    function applyOffState(isOff) {
+      if (isOff) {
+        innerScheduleBox.classList.add('is-off');
+        boxTimeText.textContent = '[ OFF ]';
+        if (programMainText.textContent.trim() === '정규 방송') {
+          programMainText.textContent = '오늘은 휴방';
+          programSubText.textContent = '(푹 쉬고 내일 봐요 Zzz)';
+        }
+      } else {
+        innerScheduleBox.classList.remove('is-off');
+        boxTimeText.textContent = `[ ${inputTime.value || '20:00'} ]`;
+        if (programMainText.textContent.trim() === '오늘은 휴방') {
+          programMainText.textContent = '정규 방송';
+          programSubText.textContent = '(신작 게임 탐방)';
+        }
+      }
+    }
+
+    toggleOff.addEventListener('change', (e) => {
+      applyOffState(e.target.checked);
+    });
+
+    // 이미지 업로드 및 미리보기 반영
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        mainArtImg.src = ev.target.result;
+        miniThumb.src = ev.target.result;
+        artEmptyGuide.classList.add('hidden');
+        try {
+          localStorage.setItem('choyoring_card_art', ev.target.result);
+        } catch (err) {
+          // 용량이 큰 이미지는 현재 세션에서만 유지
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    uploadTrigger.addEventListener('click', () => fileInput.click());
+    artDropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+
+    [uploadTrigger, artDropzone].forEach((zone) => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.style.outline = '2px dashed #c996ff';
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.style.outline = 'none';
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.style.outline = 'none';
+        handleImageFile(e.dataTransfer.files[0]);
+      });
+    });
+
+    // 이미지 높이 위치 조절
+    document.getElementById('btn-move-up').addEventListener('click', () => {
+      imgPosY = Math.max(0, imgPosY - 6);
+      mainArtImg.style.objectPosition = `center ${imgPosY}%`;
+    });
+
+    document.getElementById('btn-move-down').addEventListener('click', () => {
+      imgPosY = Math.min(100, imgPosY + 6);
+      mainArtImg.style.objectPosition = `center ${imgPosY}%`;
+    });
+
+    // 현재 설정 저장
+    document.getElementById('btn-save-state').addEventListener('click', () => {
+      const state = {
+        time: inputTime.value,
+        mainText: programMainText.innerHTML,
+        subText: programSubText.innerHTML,
+        imgPosY
+      };
+      localStorage.setItem('choyoring_card_state', JSON.stringify(state));
+      alert('현재 시간·방송 내용·이미지 위치가 저장되었습니다!');
+    });
+
+    // 저장된 데이터 복원
+    function restoreState() {
+      initToday();
+      const savedArt = localStorage.getItem('choyoring_card_art');
+      if (savedArt) {
+        mainArtImg.src = savedArt;
+        miniThumb.src = savedArt;
+        artEmptyGuide.classList.add('hidden');
+      }
+      const savedState = localStorage.getItem('choyoring_card_state');
+      if (savedState) {
+        const s = JSON.parse(savedState);
+        if (s.time) {
+          inputTime.value = s.time;
+          boxTimeText.textContent = `[ ${s.time} ]`;
+        }
+        if (s.mainText) programMainText.innerHTML = s.mainText;
+        if (s.subText) programSubText.innerHTML = s.subText;
+        if (typeof s.imgPosY === 'number') {
+          imgPosY = s.imgPosY;
+          mainArtImg.style.objectPosition = `center ${imgPosY}%`;
+        }
+      }
+    }
+
+    // 중앙 3:4 카드만 고화질 PNG 다운로드
+    function exportCardPNG() {
+      const target = document.getElementById('schedule-card-export');
+      html2canvas(target, {
+        scale: 3,
+        backgroundColor: '#120e1a',
+        useCORS: true
+      }).then((canvas) => {
+        const link = document.createElement('a');
+        const tag = (inputDate.value || 'today').replace(/-/g, '');
+        link.download = `쵸요링_오늘언제옴_${tag}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    restoreState();
+  </script>
+</body>
+</html>
