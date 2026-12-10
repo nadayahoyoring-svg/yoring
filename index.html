@@ -638,22 +638,24 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
+  <link rel="stylesheet" href="./studio.css" />
 </head>
 <body>
   <div class="app-wrap">
     <header class="top-bar">
       <div class="brand-title">
-        <span>🔮 쵸요링 언제옴? • 일정 생성기</span>
-        <span class="version-pill">v1.7 Exact-Match</span>
+        <span class="brand-icon" aria-hidden="true">✿</span>
+        <div><h1>쵸요링 언제옴?</h1><p>방송 일정 생성기</p></div>
       </div>
       <div class="tab-group">
         <button type="button" class="tab-btn active" id="tabDailyBtn">📅 일일 일정표</button>
-        <button type="button" class="tab-btn" id="tabWeeklyBtn">🗓️ 주간 일정표 <span class="badge-new">NEW</span></button>
+        <button type="button" class="tab-btn" id="tabWeeklyBtn">🗓️ 주간 일정표</button>
       </div>
     </header>
 
     <div class="section-view active" id="dailySection">
       <section class="control-panel">
+        <h2>일정 편집</h2>
         <div class="control-grid">
           <div class="field-box">
             <span class="field-label">🖼️ 이미지 / GIF 교체 (파일 선택 / 드래그)</span>
@@ -687,13 +689,13 @@
         </div>
 
         <div class="hint-bar">
-          💡 방송 시간에는 항상 <strong>pm</strong>이 자동으로 붙습니다. 아래 미리보기 카드의 방송명·부제목 글씨를 직접 눌러 수정할 수 있고, 다운로드 시 미리보기 화면과 100% 동일한 비율·위치·이미지로 저장됩니다.
+          미리보기에서 제목과 설명을 바로 수정할 수 있어요. GIF를 올리면 GIF 다운로드에 원본 움직임이 담겨요.
         </div>
 
         <div class="action-row">
           <button type="button" class="btn btn-dark" id="saveDailyBtn">💾 현재 설정 저장</button>
-          <button type="button" class="btn btn-mint" id="downloadDailyPngBtn">📥 PNG 다운</button>
-          <button type="button" class="btn btn-pink" id="downloadDailyGifBtn">🎞️ GIF 다운</button>
+          <button type="button" class="btn btn-mint" id="downloadDailyPngBtn">📥 고화질 PNG</button>
+          <button type="button" class="btn btn-pink" id="downloadDailyGifBtn">🎞️ GIF 저장</button>
         </div>
       </section>
 
@@ -731,6 +733,7 @@
 
     <div class="section-view" id="weeklySection">
       <section class="control-panel">
+        <h2>일정 편집</h2>
         <div class="control-grid">
           <div class="field-box">
             <label class="field-label" for="weeklyStartInput">📅 주간 시작일 (월요일 기준)</label>
@@ -743,13 +746,13 @@
         </div>
 
         <div class="hint-bar">
-          💡 각 요일 박스의 시간·제목·설명을 직접 클릭해 수정하세요. 시간에는 항상 <strong>pm</strong>이 유지되며, 다운로드 시 미리보기와 똑같은 모습으로 저장됩니다.
+          미리보기에서 각 요일의 시간, 제목, 설명을 바로 수정할 수 있어요.
         </div>
 
         <div class="action-row">
           <button type="button" class="btn btn-dark" id="saveWeeklyBtn">💾 주간 설정 저장</button>
-          <button type="button" class="btn btn-mint" id="downloadWeeklyPngBtn">📥 주간 PNG 다운</button>
-          <button type="button" class="btn btn-pink" id="downloadWeeklyGifBtn">🎞️ 주간 GIF 다운</button>
+          <button type="button" class="btn btn-mint" id="downloadWeeklyPngBtn">📥 주간 고화질 PNG</button>
+          <button type="button" class="btn btn-pink" id="downloadWeeklyGifBtn">🎞️ 주간 GIF 저장</button>
         </div>
       </section>
 
@@ -778,10 +781,10 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/omggif@1.0.10/omggif.js"></script>
 
   <script>
     const STORAGE_KEY = "choyoring_schedule_v17";
@@ -924,11 +927,11 @@
     function syncImagesToDOM() {
       const dataUrl = state.daily.imageDataUrl;
       if (dataUrl) {
-        dailyArtImg.src = dataUrl;
+        if (dailyArtImg.getAttribute("src") !== dataUrl) dailyArtImg.src = dataUrl;
         dailyArtImg.style.objectPosition = `center ${state.daily.imagePosY}%`;
         artFrame.classList.add("has-image");
 
-        weeklyThumbImg.src = dataUrl;
+        if (weeklyThumbImg.getAttribute("src") !== dataUrl) weeklyThumbImg.src = dataUrl;
         weeklyThumb.classList.add("has-image");
       } else {
         dailyArtImg.removeAttribute("src");
@@ -1066,133 +1069,30 @@
       reader.readAsDataURL(file);
     }
 
-    async function captureExactCanvas(element) {
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
-
-      const imgs = Array.from(element.querySelectorAll("img"));
-      await Promise.all(
-        imgs.map((img) => {
-          if (!img.src) return Promise.resolve();
-          if (img.decode) {
-            return img.decode().catch(() => {});
-          }
-          return Promise.resolve();
-        })
-      );
-
-      const rect = element.getBoundingClientRect();
-      const canvas = await html2canvas(element, {
-        backgroundColor: "#171326",
-        scale: 2,
-        useCORS: true,
-        allowTaint: false,
-        logging: false,
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        windowWidth: Math.max(document.documentElement.clientWidth, Math.round(rect.width) + 40),
-        onclone: (clonedDoc) => {
-          clonedDoc.querySelectorAll("[contenteditable]").forEach((el) => {
-            el.blur();
-            el.style.outline = "none";
-            el.style.background = "transparent";
-          });
-          clonedDoc.querySelectorAll(".w-off-btn").forEach((btn) => {
-            btn.style.display = "none";
-          });
-          const clonedFrame = clonedDoc.getElementById("artFrame");
-          if (clonedFrame && state.daily.imageDataUrl) {
-            const cImg = clonedFrame.querySelector("img");
-            if (cImg) cImg.style.display = "none";
-            clonedFrame.style.backgroundImage = `url("${state.daily.imageDataUrl}")`;
-            clonedFrame.style.backgroundSize = "cover";
-            clonedFrame.style.backgroundRepeat = "no-repeat";
-            clonedFrame.style.backgroundPosition = `center ${state.daily.imagePosY}%`;
-          }
-          const clonedThumb = clonedDoc.getElementById("weeklyThumb");
-          if (clonedThumb && state.daily.imageDataUrl) {
-            const tImg = clonedThumb.querySelector("img");
-            if (tImg) tImg.style.display = "none";
-            clonedThumb.style.backgroundImage = `url("${state.daily.imageDataUrl}")`;
-            clonedThumb.style.backgroundSize = "cover";
-            clonedThumb.style.backgroundPosition = `center ${state.daily.imagePosY}%`;
-          }
-        }
-      });
-
-      return canvas;
-    }
-
-    async function exportAsPng(element, filenamePrefix) {
+    async function downloadSchedule(card, prefix, format) {
+      const buttons = [...document.querySelectorAll(".action-row button[id^=download]")];
+      const date = card === dailyCard ? state.daily.date : state.weekly.startDate;
+      buttons.forEach((button) => { button.disabled = true; });
       try {
-        showToast("미리보기와 동일한 고화질 PNG 생성 중...");
-        const canvas = await captureExactCanvas(element);
-        canvas.toBlob((blob) => {
-          if (!blob) {
-            showToast("PNG 생성에 실패했습니다.");
-            return;
-          }
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `${filenamePrefix}_${state.daily.date.replace(/-/g, "")}.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast("PNG 다운로드 완료!");
-        }, "image/png");
-      } catch (err) {
-        showToast("PNG 저장 중 오류가 발생했습니다.");
-      }
-    }
-
-    async function exportAsGif(element, filenamePrefix) {
-      try {
-        showToast("GIF 인코딩 중... 잠시만 기다려 주세요.");
-        const baseCanvas = await captureExactCanvas(element);
-
-        const workerRes = await fetch("https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js");
-        const workerCode = await workerRes.text();
-        const workerBlob = new Blob([workerCode], { type: "application/javascript" });
-        const workerUrl = URL.createObjectURL(workerBlob);
-
-        const gif = new GIF({
-          workers: 2,
-          quality: 8,
-          width: baseCanvas.width,
-          height: baseCanvas.height,
-          workerScript: workerUrl
+        showToast(`${format.toUpperCase()} 만드는 중…`);
+        const { renderExport } = await import("./export.js");
+        const blob = await renderExport(card, format, (done, total) => {
+          showToast(`GIF 만드는 중… ${done} / ${total}`);
         });
-
-        gif.addFrame(baseCanvas, { delay: 650 });
-
-        const frame2 = document.createElement("canvas");
-        frame2.width = baseCanvas.width;
-        frame2.height = baseCanvas.height;
-        const ctx2 = frame2.getContext("2d");
-        ctx2.drawImage(baseCanvas, 0, 0);
-        ctx2.fillStyle = "rgba(157, 107, 255, 0.05)";
-        ctx2.fillRect(0, 0, frame2.width, frame2.height);
-        gif.addFrame(frame2, { delay: 650 });
-
-        gif.on("finished", (blob) => {
-          URL.revokeObjectURL(workerUrl);
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `${filenamePrefix}_${state.daily.date.replace(/-/g, "")}.gif`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast("GIF 다운로드 완료!");
-        });
-
-        gif.render();
-      } catch (err) {
-        showToast("GIF 생성 중 오류가 발생했습니다. PNG 다운로드를 이용해 주세요.");
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${prefix}_${date.replace(/-/g, "")}.${format}`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        showToast("다운로드 완료");
+      } catch (error) {
+        console.error(error);
+        showToast(`${format.toUpperCase()} 저장에 실패했습니다.`);
+      } finally {
+        buttons.forEach((button) => { button.disabled = false; });
       }
     }
 
@@ -1224,14 +1124,14 @@
 
     artFrame.addEventListener("dragover", (e) => {
       e.preventDefault();
-      artFrame.style.borderColor = "#4DF0C8";
+      artFrame.classList.add("drag-over");
     });
     artFrame.addEventListener("dragleave", () => {
-      artFrame.style.borderColor = "#5B4A91";
+      artFrame.classList.remove("drag-over");
     });
     artFrame.addEventListener("drop", (e) => {
       e.preventDefault();
-      artFrame.style.borderColor = "#5B4A91";
+      artFrame.classList.remove("drag-over");
       if (e.dataTransfer.files && e.dataTransfer.files[0]) {
         handleImageFile(e.dataTransfer.files[0]);
       }
@@ -1299,19 +1199,19 @@
     document.getElementById("saveWeeklyBtn").addEventListener("click", saveState);
 
     document.getElementById("downloadDailyPngBtn").addEventListener("click", () => {
-      exportAsPng(dailyCard, "쵸요링_언제옴");
+      downloadSchedule(dailyCard, "쵸요링_언제옴", "png");
     });
 
     document.getElementById("downloadDailyGifBtn").addEventListener("click", () => {
-      exportAsGif(dailyCard, "쵸요링_언제옴");
+      downloadSchedule(dailyCard, "쵸요링_언제옴", "gif");
     });
 
     document.getElementById("downloadWeeklyPngBtn").addEventListener("click", () => {
-      exportAsPng(weeklyCard, "쵸요링_주간일정");
+      downloadSchedule(weeklyCard, "쵸요링_주간일정", "png");
     });
 
     document.getElementById("downloadWeeklyGifBtn").addEventListener("click", () => {
-      exportAsGif(weeklyCard, "쵸요링_주간일정");
+      downloadSchedule(weeklyCard, "쵸요링_주간일정", "gif");
     });
 
     renderDaily();
