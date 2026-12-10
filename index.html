@@ -6,20 +6,21 @@
   <title>쵸요링 언제옴? • 일정 생성기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #0d0a12;
-      --panel-bg: #16121e;
-      --lavender: #c996ff;
-      --lavender-bright: #e4c4ff;
-      --lavender-deep: #9664ff;
-      --pink-accent: #f3a6d2;
-      --mint-chzzk: #2ef2a4;
-      --off-rose: #ff6b8b;
-      --text-white: #ffffff;
+      --bg-page: #0D0B14;
+      --bg-panel: #151221;
+      --bg-card: #1C182B;
+      --bg-card-inner: #120F1C;
+      --border-subtle: #2F2847;
+      --border-accent: #9D6BFF;
+      --accent-purple: #9D6BFF;
+      --accent-pink: #FF7AD9;
+      --accent-mint: #4DF0C8;
+      --text-main: #FFFFFF;
+      --text-sub: #B9B0D4;
+      --text-muted: #7C7399;
     }
 
     * {
@@ -29,1442 +30,1292 @@
     }
 
     body {
-      background-color: var(--bg-outer);
-      background-image:
-        linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
-      color: var(--text-white);
-      font-family: 'Noto Sans KR', sans-serif;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1A142D 0%, var(--bg-page) 65%);
+      color: var(--text-main);
       min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
+      padding: 24px 16px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* 상단 웹 헤더 바 */
-    .top-navbar {
+    .app-wrap {
       width: 100%;
-      background: #14101c;
-      border-bottom: 1.5px solid rgba(201, 150, 255, 0.25);
-      padding: 12px 24px;
+      max-width: 960px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 5;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .top-navbar-inner {
-      width: 100%;
-      max-width: 1020px;
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 18px;
     }
 
-    .app-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .live-chip {
-      background: rgba(46, 242, 164, 0.16);
-      border: 1px solid rgba(46, 242, 164, 0.55);
-      color: var(--mint-chzzk);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .status-msg {
-      font-size: 12px;
-      color: #e4c4ff;
-      font-weight: 700;
-      min-height: 18px;
-    }
-
-    /* 일일 / 주간 페이지 전환 탭 */
-    .page-switch-bar {
-      margin-top: 18px;
+    .brand-title {
       display: flex;
       align-items: center;
       gap: 10px;
-      z-index: 4;
+      font-size: 16px;
+      font-weight: 900;
     }
 
-    .page-tab-btn {
-      background: #171321;
-      color: #d8c8eb;
-      border: 1.5px solid rgba(201, 150, 255, 0.35);
-      border-radius: 12px;
-      padding: 10px 20px;
-      font-size: 14px;
+    .version-pill {
+      font-size: 11px;
       font-weight: 800;
-      cursor: pointer;
-      font-family: 'Noto Sans KR', sans-serif;
-      display: inline-flex;
-      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(157, 107, 255, 0.18);
+      color: #CBB2FF;
+      border: 1px solid rgba(157, 107, 255, 0.45);
+    }
+
+    .tab-group {
+      display: flex;
       gap: 8px;
     }
 
-    .page-tab-btn.active {
-      background: #9d68e8;
-      color: #ffffff;
-      border-color: #e4c4ff;
+    .tab-btn {
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .new-badge {
-      background: #f3a6d2;
-      color: #161020;
-      font-family: 'Montserrat', sans-serif;
+    .tab-btn.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #0D0B14;
+    }
+
+    .badge-new {
       font-size: 10px;
       font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--accent-pink);
+      color: #0D0B14;
     }
 
-    /* 메인 컨테이너 */
-    .main-container {
-      width: 100%;
-      max-width: 1020px;
-      padding: 18px 16px 56px;
+    .control-panel {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .page-section {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .page-section.active {
-      display: flex;
-    }
-
-    /* 상단 컨트롤 바 */
-    .control-bar {
-      width: 100%;
-      background: #171321;
-      border: 1.5px solid rgba(201, 150, 255, 0.4);
-      border-radius: 16px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 14px;
     }
 
-    .img-upload-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #110d19;
-      border: 1.5px dashed rgba(201, 150, 255, 0.5);
-      border-radius: 12px;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-
-    .img-upload-box:hover {
-      border-color: var(--lavender);
-      background: #1b1528;
-    }
-
-    .upload-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .upload-text strong {
-      font-size: 13px;
-      color: #f3e8ff;
-    }
-
-    .upload-text span {
-      font-size: 11px;
-      color: #a99bb8;
-    }
-
-    .thumb-preview {
-      width: 64px;
-      height: 44px;
-      border-radius: 6px;
-      object-fit: cover;
-      background: #272035;
-      border: 1px solid rgba(201, 150, 255, 0.45);
-    }
-
-    .pos-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .mini-btn {
-      background: #282036;
-      color: #e9d5ff;
-      border: 1px solid rgba(201, 150, 255, 0.35);
-      border-radius: 5px;
-      width: 24px;
-      height: 20px;
-      font-size: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mini-btn:hover {
-      background: #3a2e4f;
-    }
-
-    .fields-area {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      min-width: 250px;
-    }
-
-    .fields-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
+      align-items: end;
     }
 
-    .field-item {
+    .field-box {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
-    .field-item label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #d8b4fe;
+    .field-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
     }
 
-    .styled-input {
-      background: #110d19;
-      color: #fff;
-      border: 1px solid rgba(201, 150, 255, 0.38);
-      border-radius: 8px;
-      padding: 6px 10px;
+    .input-ctrl {
+      width: 100%;
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 9px 12px;
       font-size: 13px;
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-weight: 600;
+      font-weight: 700;
       outline: none;
     }
 
-    .styled-input:focus {
-      border-color: var(--lavender);
+    .input-ctrl:focus {
+      border-color: var(--accent-purple);
     }
 
-    .toggle-wrap {
+    .upload-row {
       display: flex;
-      align-items: center;
-      height: 32px;
-    }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: #2c243b;
-      border: 1px solid rgba(201, 150, 255, 0.4);
-      transition: 0.2s;
-      border-radius: 999px;
-    }
-
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 16px;
-      width: 16px;
-      left: 3px;
-      bottom: 3px;
-      background-color: #ffffff;
-      transition: 0.2s;
-      border-radius: 50%;
-    }
-
-    input:checked + .slider {
-      background-color: var(--off-rose);
-      border-color: #ff9eb3;
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(20px);
-    }
-
-    .tip-line {
-      font-size: 11px;
-      color: #a99bb8;
-    }
-
-    .action-btns {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .btn-save-local {
-      background: #231d30;
-      color: #f3e8ff;
-      border: 1px solid rgba(201, 150, 255, 0.45);
-      padding: 9px 13px;
+    .btn {
+      border: 1.5px solid transparent;
       border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: 'Noto Sans KR', sans-serif;
-    }
-
-    .btn-save-local:hover {
-      background: #312842;
-    }
-
-    .btn-png {
-      background: #9333ea;
-      color: #ffffff;
-      border: 1.5px solid #d8b4fe;
       padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      font-family: 'Noto Sans KR', sans-serif;
-    }
-
-    .btn-png:hover {
-      background: #7e22ce;
-    }
-
-    .btn-gif {
-      background: #db2777;
-      color: #ffffff;
-      border: 1.5px solid #f9a8d4;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: 'Noto Sans KR', sans-serif;
-    }
-
-    .btn-gif:hover:not(:disabled) {
-      background: #be185d;
-    }
-
-    .btn-gif:disabled, .btn-png:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* 중앙 3:4 일일 일정 카드 (PNG/GIF 저장 대상) */
-    .poster-wrapper {
-      width: 100%;
-      max-width: 490px;
-      aspect-ratio: 3 / 4;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid #c996ff;
-      background: #181322;
-    }
-
-    #schedule-card-export {
-      width: 100%;
-      height: 100%;
-      background:
-        linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        #181322;
-      background-size: 24px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      user-select: none;
-    }
-
-    /* 상단 타이틀 & 멘헤라 장식 레이어 */
-    .card-top-header {
-      padding: 18px 18px 12px;
-      text-align: center;
-      position: relative;
-      z-index: 4;
-      background: #1c1628;
-      border-bottom: 1.5px solid rgba(201, 150, 255, 0.45);
-    }
-
-    .title-with-ears {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      position: relative;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-purple {
+      background: var(--accent-purple);
+      color: #0D0B14;
+    }
+
+    .btn-pink {
+      background: var(--accent-pink);
+      color: #0D0B14;
+    }
+
+    .btn-mint {
+      background: var(--accent-mint);
+      color: #0D0B14;
+    }
+
+    .btn-dark {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-subtle);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .ear-svg {
-      width: 28px;
-      height: 22px;
-    }
-
-    .card-main-title {
-      font-size: clamp(28px, 5.8vw, 36px);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: #f3e8ff;
-      -webkit-text-stroke: 1px #241936;
-    }
-
-    .card-sub-date {
-      margin-top: 5px;
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #d8c8eb;
-    }
-
-    /* 카드 프레임 장식 (리본 크기 변주 + 우상단 두껍고 짧고 도톰한 밴드) */
-    .deco-ribbon-lg-tl {
-      position: absolute;
-      top: 4px;
-      left: 6px;
-      width: 56px;
-      height: 44px;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .deco-band-thick-tr {
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      width: 44px;
-      height: 26px;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .deco-ribbon-sm-bl {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      width: 26px;
-      height: 20px;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .deco-ribbon-md-br {
-      position: absolute;
-      bottom: 6px;
-      right: 8px;
-      width: 40px;
-      height: 30px;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .deco-pin-mid-left {
-      position: absolute;
-      top: 52%;
-      left: 6px;
-      width: 22px;
-      height: 26px;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .deco-band-mid-right {
-      position: absolute;
-      top: 48%;
-      right: 6px;
-      width: 28px;
+    .toggle-pill input {
+      accent-color: var(--accent-pink);
+      width: 16px;
       height: 16px;
-      pointer-events: none;
-      z-index: 6;
     }
 
-    /* 중앙 메인 일러스트 / GIF 영역 */
-    .card-art-area {
-      width: 100%;
-      height: 48%;
-      position: relative;
-      background: #efedf2;
-      border-bottom: 1.5px solid rgba(201, 150, 255, 0.55);
-      overflow: hidden;
+    .pos-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pos-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    #main-art-img {
+    .hint-bar {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: rgba(157, 107, 255, 0.08);
+      border: 1px solid rgba(157, 107, 255, 0.25);
+      border-radius: 10px;
+      padding: 9px 12px;
+      line-height: 1.45;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .section-view {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-view.active {
+      display: flex;
+    }
+
+    .preview-stage {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    .daily-card {
+      width: 540px;
+      min-width: 540px;
+      background: #171326;
+      background-image:
+        linear-gradient(rgba(157, 107, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 107, 255, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 2px solid #483B73;
+      border-radius: 22px;
+      padding: 24px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .daily-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .daily-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .ribbon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(157, 107, 255, 0.22);
+      border: 1.5px solid #9D6BFF;
+      color: #E3D4FF;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .daily-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(157, 107, 255, 0.45);
+    }
+
+    .daily-subtitle {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #C7B9EE;
+    }
+
+    .art-frame {
+      width: 100%;
+      height: 390px;
+      border-radius: 16px;
+      border: 2px solid #5B4A91;
+      background: #100D1B;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
-      display: block;
-    }
-
-    .art-empty-guide {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #231c31;
-      color: #e9d5ff;
-      text-align: center;
-      padding: 16px;
-    }
-
-    .art-empty-guide.hidden {
+      object-position: center 50%;
       display: none;
     }
 
-    .art-empty-guide strong {
-      font-size: 14.5px;
+    .art-frame.has-image img {
+      display: block;
     }
 
-    .art-empty-guide span {
-      font-size: 11.5px;
-      color: #b7a8c7;
-    }
-
-    /* 하단 단일 일정 박스 + 공지 */
-    .card-bottom-area {
-      flex: 1;
-      padding: 0 18px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 4;
-    }
-
-    .inner-schedule-box {
-      width: 100%;
-      margin-top: -18px;
-      background: #1a1526;
-      border: 1.8px solid #c996ff;
-      border-radius: 16px;
-      padding: 14px 18px 16px;
-      position: relative;
+    .art-placeholder {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 6px;
+      gap: 8px;
+      padding: 20px;
+      color: #C7B9EE;
     }
 
-    .inner-schedule-box.is-off {
-      border-color: var(--off-rose);
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 107, 139, 0.1) 0px,
-          rgba(255, 107, 139, 0.1) 10px,
-          #1b1320 10px,
-          #1b1320 20px
-        );
+    .art-frame.has-image .art-placeholder {
+      display: none;
     }
 
-    .inner-schedule-box.is-off .time-highlight {
-      color: #ff8fa8;
-    }
-
-    .box-date-line {
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 12.5px;
+    .art-placeholder strong {
+      font-size: 15px;
       font-weight: 800;
-      color: #f3e8ff;
-      letter-spacing: 0.04em;
+      color: #FFFFFF;
     }
 
-    .time-highlight {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 25px;
-      font-weight: 900;
-      color: var(--lavender-bright);
-      letter-spacing: 0.03em;
-    }
-
-    .program-main-text {
-      font-size: 27px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
-      word-break: keep-all;
-    }
-
-    .program-sub-text {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #d8c8eb;
-      word-break: keep-all;
-    }
-
-    .bottom-notice-bar {
-      width: 100%;
-      background: #161120;
-      border: 1px solid rgba(201, 150, 255, 0.38);
-      border-radius: 8px;
-      padding: 6px 10px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #e6dcf2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .notice-purple {
-      color: var(--lavender);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-    }
-
-    /* 주간 일정표 페이지 (이미지 없는 깔끔한 주간 보드) */
-    .weekly-board-wrapper {
-      width: 100%;
-      max-width: 960px;
-      background: #181322;
-      border: 2px solid #c996ff;
-      border-radius: 20px;
-      padding: 22px;
-      position: relative;
-    }
-
-    #weekly-card-export {
-      background:
-        linear-gradient(rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201, 150, 255, 0.05) 1px, transparent 1px),
-        #181322;
-      background-size: 24px 24px;
-      border: 1.5px solid rgba(201, 150, 255, 0.45);
-      border-radius: 16px;
-      padding: 22px;
-      position: relative;
-    }
-
-    .weekly-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .weekly-main-title {
-      font-size: 30px;
-      font-weight: 900;
-      color: #f3e8ff;
-    }
-
-    .weekly-sub-range {
-      margin-top: 4px;
-      font-family: 'Montserrat', sans-serif;
+    .art-placeholder span {
       font-size: 12px;
-      font-weight: 700;
-      color: #d8c8eb;
+      color: #9C91BE;
     }
 
-    .weekly-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 820px) {
-      .weekly-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .weekly-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .day-card {
-      background: #130f1b;
-      border: 1.5px solid rgba(201, 150, 255, 0.45);
-      border-radius: 14px;
-      padding: 14px 12px;
+    .info-box {
+      background: #141022;
+      border: 2px solid #6E58B5;
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 6px;
-      min-height: 155px;
-      justify-content: center;
+      gap: 8px;
     }
 
-    .day-card-date {
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 11.5px;
+    .info-date-line {
+      font-size: 14px;
       font-weight: 800;
-      color: #d8b4fe;
+      color: #D7C9FF;
+      letter-spacing: 0.02em;
     }
 
-    .day-card-time {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 16px;
+    .info-time-line {
+      font-size: 32px;
       font-weight: 900;
-      color: #ffffff;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
 
-    .day-card-title {
-      font-size: 17px;
+    .daily-card.is-off .info-time-line {
+      color: #FF85B3;
+    }
+
+    .info-topic-line {
+      font-size: 24px;
       font-weight: 900;
-      color: #f3e8ff;
-      word-break: keep-all;
+      color: #FFFFFF;
+      margin-top: 2px;
+      outline: none;
     }
 
-    .day-card-sub {
-      font-size: 12px;
-      color: #b7a8c7;
-      word-break: keep-all;
+    .info-desc-line {
+      font-size: 15px;
+      font-weight: 700;
+      color: #C7B9EE;
+      outline: none;
     }
 
     [contenteditable="true"]:focus {
-      outline: 1.5px dashed var(--lavender);
-      background: rgba(201, 150, 255, 0.14);
-      border-radius: 4px;
-      padding: 0 4px;
+      background: rgba(157, 107, 255, 0.16);
+      border-radius: 6px;
+      padding: 0 6px;
+    }
+
+    .notice-bar {
+      background: #120E1E;
+      border: 1.5px solid #483B73;
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #D7C9FF;
+    }
+
+    .notice-bar span.chzzk-tag {
+      color: #4DF0C8;
+    }
+
+    .weekly-card {
+      width: 820px;
+      min-width: 820px;
+      background: #171326;
+      background-image:
+        linear-gradient(rgba(157, 107, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 107, 255, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 2px solid #483B73;
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    .weekly-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1.5px solid #352B57;
+      padding-bottom: 14px;
+    }
+
+    .weekly-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .weekly-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      border: 2px solid #9D6BFF;
+      background: #100D1B;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .weekly-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .weekly-thumb.has-image img {
+      display: block;
+    }
+
+    .weekly-thumb.has-image span {
+      display: none;
+    }
+
+    .weekly-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .weekly-range {
+      font-size: 12px;
+      font-weight: 800;
+      color: #C7B9EE;
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+    }
+
+    .weekly-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .weekly-row {
+      display: grid;
+      grid-template-columns: 165px 150px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: #130F20;
+      border: 1.5px solid #3B3061;
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .weekly-row.is-off {
+      opacity: 0.72;
+      border-color: #2B2442;
+    }
+
+    .w-day {
+      font-size: 13px;
+      font-weight: 800;
+      color: #E3D4FF;
+    }
+
+    .w-time-badge {
+      display: inline-block;
+      background: rgba(157, 107, 255, 0.22);
+      border: 1px solid #9D6BFF;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-align: center;
+      outline: none;
+    }
+
+    .weekly-row.is-off .w-time-badge {
+      background: rgba(255, 122, 217, 0.16);
+      border-color: #FF7AD9;
+      color: #FF9CE3;
+    }
+
+    .w-content {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .w-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .w-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #B9B0D4;
+      outline: none;
+    }
+
+    .w-off-btn {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #483B73;
+      background: #1C182B;
+      color: #C7B9EE;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--accent-purple);
+      color: #0D0B14;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-
-  <!-- 웹 상단 헤더 -->
-  <header class="top-navbar">
-    <div class="top-navbar-inner">
-      <div class="app-title">
+  <div class="app-wrap">
+    <header class="top-bar">
+      <div class="brand-title">
         <span>🔮 쵸요링 언제옴? • 일정 생성기</span>
-        <span class="live-chip">v1.6 Flat</span>
+        <span class="version-pill">v1.7 Exact-Match</span>
       </div>
-      <div class="status-msg" id="status-msg"></div>
-    </div>
-  </header>
+      <div class="tab-group">
+        <button type="button" class="tab-btn active" id="tabDailyBtn">📅 일일 일정표</button>
+        <button type="button" class="tab-btn" id="tabWeeklyBtn">🗓️ 주간 일정표 <span class="badge-new">NEW</span></button>
+      </div>
+    </header>
 
-  <!-- 일일 / 주간 페이지 전환 버튼 -->
-  <nav class="page-switch-bar" aria-label="일정표 페이지 전환">
-    <button type="button" class="page-tab-btn active" id="tab-daily" onclick="switchPage('daily')">
-      📅 일일 일정표
-    </button>
-    <button type="button" class="page-tab-btn" id="tab-weekly" onclick="switchPage('weekly')">
-      🗓️ 주간 일정표 <span class="new-badge">NEW</span>
-    </button>
-  </nav>
-
-  <!-- 메인 작업 공간 -->
-  <main class="main-container">
-
-    <!-- 1. 일일 일정표 페이지 -->
-    <section class="page-section active" id="page-daily">
-      <section class="control-bar" aria-label="일일 일정 편집 도구">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div class="img-upload-box" id="upload-trigger" title="이미지 또는 움짤(GIF)을 클릭하거나 드래그해서 교체">
-            <div class="upload-text">
-              <strong>🖼️ 이미지 / GIF 교체</strong>
-              <span>(파일 선택 / 드래그)</span>
-            </div>
-            <img id="mini-thumb" class="thumb-preview" alt="미리보기" />
-          </div>
-          <div class="pos-btns">
-            <button type="button" class="mini-btn" id="btn-move-up" title="이미지 위로">▲</button>
-            <button type="button" class="mini-btn" id="btn-move-down" title="이미지 아래로">▼</button>
-          </div>
-          <input type="file" id="file-input" accept="image/*" style="display:none" />
-        </div>
-
-        <div class="fields-area">
-          <div class="fields-row">
-            <div class="field-item">
-              <label for="input-date">📅 날짜</label>
-              <input type="date" id="input-date" class="styled-input" />
-            </div>
-
-            <div class="field-item">
-              <label for="input-time">🕒 방송 시간</label>
-              <input type="time" id="input-time" class="styled-input" value="11:22" />
-            </div>
-
-            <div class="field-item">
-              <label for="toggle-off">💤 휴방(OFF) 모드</label>
-              <div class="toggle-wrap">
-                <label class="switch">
-                  <input type="checkbox" id="toggle-off" />
-                  <span class="slider"></span>
-                </label>
+    <div class="section-view active" id="dailySection">
+      <section class="control-panel">
+        <div class="control-grid">
+          <div class="field-box">
+            <span class="field-label">🖼️ 이미지 / GIF 교체 (파일 선택 / 드래그)</span>
+            <div class="upload-row">
+              <button type="button" class="btn btn-purple" id="uploadTriggerBtn">파일 선택</button>
+              <input type="file" id="imageFileInput" accept="image/*" style="display:none;" />
+              <div class="pos-controls" title="이미지 세로 위치 조절">
+                <button type="button" class="pos-btn" id="posUpBtn">▲ 위로</button>
+                <button type="button" class="pos-btn" id="posDownBtn">▼ 아래로</button>
               </div>
             </div>
           </div>
-          <div class="tip-line">
-            💡 기본 방송 시간 11:22 · 기본 방송명 '저스트 채팅' 적용! 카드 글씨를 직접 눌러 수정할 수 있습니다.
+
+          <div class="field-box">
+            <label class="field-label" for="dailyDateInput">📅 날짜</label>
+            <input type="date" class="input-ctrl" id="dailyDateInput" />
+          </div>
+
+          <div class="field-box">
+            <label class="field-label" for="dailyTimeInput">🕒 방송 시간 (자동 pm 표기)</label>
+            <input type="text" class="input-ctrl" id="dailyTimeInput" placeholder="예: 08:08 또는 11:22" />
+          </div>
+
+          <div class="field-box">
+            <span class="field-label">💤 상태</span>
+            <label class="toggle-pill">
+              <input type="checkbox" id="dailyOffCheckbox" />
+              <span>휴방(OFF) 모드</span>
+            </label>
           </div>
         </div>
 
-        <div class="action-btns">
-          <button type="button" class="btn-save-local" id="btn-save-state">💾 현재 설정 저장</button>
-          <button type="button" class="btn-png" id="btn-png" onclick="exportDailyPNG()">📥 PNG 다운</button>
-          <button type="button" class="btn-gif" id="btn-gif" onclick="exportDailyGIF()">🎞️ GIF 다운</button>
+        <div class="hint-bar">
+          💡 방송 시간에는 항상 <strong>pm</strong>이 자동으로 붙습니다. 아래 미리보기 카드의 방송명·부제목 글씨를 직접 눌러 수정할 수 있고, 다운로드 시 미리보기 화면과 100% 동일한 비율·위치·이미지로 저장됩니다.
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-dark" id="saveDailyBtn">💾 현재 설정 저장</button>
+          <button type="button" class="btn btn-mint" id="downloadDailyPngBtn">📥 PNG 다운</button>
+          <button type="button" class="btn btn-pink" id="downloadDailyGifBtn">🎞️ GIF 다운</button>
         </div>
       </section>
 
-      <!-- 중앙 3:4 일일 일정 카드 -->
-      <section class="poster-wrapper">
-        <div id="schedule-card-export">
-          <!-- 좌상단 큰 리본 -->
-          <svg class="deco-ribbon-lg-tl" viewBox="0 0 64 50" fill="none">
-            <path d="M30 22L8 8C4 16 4 26 8 34L30 22Z" fill="#231c31" stroke="#c996ff" stroke-width="2.2"/>
-            <path d="M30 22L52 8C56 16 56 26 52 34L30 22Z" fill="#9d68e8" stroke="#231c31" stroke-width="2.2"/>
-            <path d="M25 27L12 47L21 44L30 29" fill="#c996ff" stroke="#231c31" stroke-width="2"/>
-            <path d="M35 27L46 46L37 43L30 29" fill="#f3a6d2" stroke="#231c31" stroke-width="2"/>
-            <circle cx="30" cy="22" r="6" fill="#f3e8ff" stroke="#231c31" stroke-width="2.2"/>
-          </svg>
-
-          <!-- 우상단 두껍고 짧고 도톰한 멘헤라 밴드 -->
-          <svg class="deco-band-thick-tr" viewBox="0 0 52 32" fill="none">
-            <g transform="rotate(24 26 16)">
-              <rect x="3" y="4" width="46" height="24" rx="11" fill="#f7c8dc" stroke="#231c31" stroke-width="2.4"/>
-              <rect x="15" y="4" width="22" height="24" rx="4" fill="#fde8f0" stroke="#231c31" stroke-width="2"/>
-              <circle cx="22" cy="12" r="1.6" fill="#d97aa6"/>
-              <circle cx="30" cy="12" r="1.6" fill="#d97aa6"/>
-              <circle cx="22" cy="20" r="1.6" fill="#d97aa6"/>
-              <circle cx="30" cy="20" r="1.6" fill="#d97aa6"/>
-            </g>
-          </svg>
-
-          <!-- 좌측 중앙 옷핀 -->
-          <svg class="deco-pin-mid-left" viewBox="0 0 28 32" fill="none">
-            <rect x="6" y="6" width="8" height="20" rx="4" transform="rotate(-12 6 6)" stroke="#e4c4ff" stroke-width="2.2"/>
-          </svg>
-
-          <!-- 우측 중앙 도톰한 미니 밴드 -->
-          <svg class="deco-band-mid-right" viewBox="0 0 34 20" fill="none">
-            <g transform="rotate(-18 17 10)">
-              <rect x="2" y="3" width="30" height="14" rx="6.5" fill="#d8b4fe" stroke="#231c31" stroke-width="2"/>
-              <rect x="11" y="3" width="12" height="14" rx="2.5" fill="#f3e8ff" stroke="#231c31" stroke-width="1.6"/>
-            </g>
-          </svg>
-
-          <!-- 좌하단 작은 리본 -->
-          <svg class="deco-ribbon-sm-bl" viewBox="0 0 32 24" fill="none">
-            <path d="M16 12L5 5C3 9 3 15 5 19L16 12Z" fill="#f3a6d2" stroke="#231c31" stroke-width="1.8"/>
-            <path d="M16 12L27 5C29 9 29 15 27 19L16 12Z" fill="#f3a6d2" stroke="#231c31" stroke-width="1.8"/>
-            <circle cx="16" cy="12" r="3" fill="#ffffff" stroke="#231c31" stroke-width="1.6"/>
-          </svg>
-
-          <!-- 우하단 중간 크기 리본 -->
-          <svg class="deco-ribbon-md-br" viewBox="0 0 48 36" fill="none">
-            <path d="M24 17L7 6C4 12 4 22 7 28L24 17Z" fill="#c996ff" stroke="#231c31" stroke-width="2"/>
-            <path d="M24 17L41 6C44 12 44 22 41 28L24 17Z" fill="#c996ff" stroke="#231c31" stroke-width="2"/>
-            <path d="M20 21L13 33L20 31L24 23" fill="#9d68e8" stroke="#231c31" stroke-width="1.8"/>
-            <path d="M28 21L35 33L28 31L24 23" fill="#9d68e8" stroke="#231c31" stroke-width="1.8"/>
-            <circle cx="24" cy="17" r="4.5" fill="#f3e8ff" stroke="#231c31" stroke-width="2"/>
-          </svg>
-
-          <!-- 상단 타이틀 -->
-          <div class="card-top-header">
-            <div class="title-with-ears">
-              <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
-                <path d="M4 22L10 3L25 18" stroke="#e4c4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <h1 class="card-main-title" contenteditable="true">쵸요링 언제옴?</h1>
-              <svg class="ear-svg" viewBox="0 0 28 24" fill="none">
-                <path d="M24 22L18 3L3 18" stroke="#e4c4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+      <div class="preview-stage">
+        <div class="daily-card" id="dailyCard">
+          <div class="daily-header">
+            <div class="daily-title-row">
+              <span class="ribbon-badge">🎀</span>
+              <h1 class="daily-title" id="dailyMainTitle" contenteditable="true">^ 쵸요링 언제옴? ^</h1>
             </div>
-            <div class="card-sub-date" id="header-date-line" contenteditable="true">
-              TODAY'S BROADCAST • 12.10 THURSDAY [목요일]
-            </div>
+            <div class="daily-subtitle" id="dailySubHeader">TODAY'S BROADCAST • 12.10 THURSDAY [목요일]</div>
           </div>
 
-          <!-- 중앙 메인 일러스트 / GIF 영역 -->
-          <div class="card-art-area" id="art-dropzone" title="클릭하거나 이미지/GIF를 드래그해 교체">
-            <img id="main-art-img" alt="쵸요링 메인 일러스트" />
-            <div class="art-empty-guide" id="art-empty-guide">
+          <div class="art-frame" id="artFrame" title="클릭하거나 이미지를 드래그해서 넣으세요">
+            <img id="dailyArtImg" alt="쵸요링 메인 일러스트" />
+            <div class="art-placeholder">
               <strong>🖼️ 여기를 클릭해 오늘의 쵸요링 이미지·움짤 넣기</strong>
-              <span>상단 '이미지 / GIF 교체' 버튼 또는 파일 드래그 앤 드롭</span>
+              <span>상단 '파일 선택' 버튼 또는 이미지 파일 드래그 앤 드롭</span>
             </div>
           </div>
 
-          <!-- 하단 일정 박스 & 공지 -->
-          <div class="card-bottom-area">
-            <div class="inner-schedule-box" id="inner-schedule-box">
-              <div class="box-date-line" id="box-date-line" contenteditable="true">
-                TODAY • 12.10 목요일 ♡
-              </div>
-
-              <div class="time-highlight" id="box-time-text" contenteditable="true">
-                [ 11:22 ]
-              </div>
-
-              <div class="program-main-text" id="program-main-text" contenteditable="true">
-                저스트 채팅
-              </div>
-
-              <div class="program-sub-text" id="program-sub-text" contenteditable="true">
-                (신작 게임 탐방)
-              </div>
-            </div>
-
-            <div class="bottom-notice-bar">
-              <span class="notice-purple" contenteditable="true">NOTICE • CHZZK</span>
-              <span>|</span>
-              <span contenteditable="true">생방송 알림 및 일정 변경은 치지직 공지 확인</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </section>
-
-    <!-- 2. 주간 일정표 페이지 (이미지 없이 깔끔한 주간 보드) -->
-    <section class="page-section" id="page-weekly">
-      <section class="control-bar" aria-label="주간 일정 저장 도구">
-        <div class="fields-area">
-          <div class="fields-row">
-            <div class="field-item">
-              <label for="weekly-start-date">📅 주간 시작일 (월요일 기준)</label>
-              <input type="date" id="weekly-start-date" class="styled-input" />
-            </div>
-          </div>
-          <div class="tip-line">
-            💡 각 요일 박스의 시간·제목·설명을 직접 클릭해 수정한 뒤 PNG 또는 GIF로 저장하세요.
-          </div>
-        </div>
-
-        <div class="action-btns">
-          <button type="button" class="btn-save-local" onclick="saveWeeklyPreset()">💾 주간 설정 저장</button>
-          <button type="button" class="btn-png" id="btn-weekly-png" onclick="exportWeeklyPNG()">📥 주간 PNG 다운</button>
-          <button type="button" class="btn-gif" id="btn-weekly-gif" onclick="exportWeeklyGIF()">🎞️ 주간 GIF 다운</button>
-        </div>
-      </section>
-
-      <div class="weekly-board-wrapper">
-        <div id="weekly-card-export">
-          <div class="weekly-header">
-            <h2 class="weekly-main-title" contenteditable="true">쵸요링 주간 일정표</h2>
-            <div class="weekly-sub-range" id="weekly-range-text" contenteditable="true">
-              WEEKLY SCHEDULE • 12.11 MON - 12.17 SUN
-            </div>
+          <div class="info-box">
+            <div class="info-date-line" id="infoDateLine">TODAY • 12.10 목요일 ♡</div>
+            <div class="info-time-line" id="infoTimeLine">[ pm 08:08 ]</div>
+            <div class="info-topic-line" id="infoTopicLine" contenteditable="true">저스트 채팅</div>
+            <div class="info-desc-line" id="infoDescLine" contenteditable="true">(물멍하다가 토크하다가)</div>
           </div>
 
-          <div class="weekly-grid" id="weekly-grid">
-            <div class="day-card">
-              <div class="day-card-date" contenteditable="true">12.11 MON [월요일]</div>
-              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
-              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
-              <div class="day-card-sub" contenteditable="true">(소통 & 잡담)</div>
-            </div>
-            <div class="day-card">
-              <div class="day-card-date" contenteditable="true">12.12 TUE [화요일]</div>
-              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
-              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
-              <div class="day-card-sub" contenteditable="true">(게임 탐방)</div>
-            </div>
-            <div class="day-card">
-              <div class="day-card-date" contenteditable="true">12.13 WED [수요일]</div>
-              <div class="day-card-time" contenteditable="true">[ OFF ]</div>
-              <div class="day-card-title" contenteditable="true">휴방</div>
-              <div class="day-card-sub" contenteditable="true">(푹 쉬는 날)</div>
-            </div>
-            <div class="day-card">
-              <div class="day-card-date" contenteditable="true">12.14 THU [목요일]</div>
-              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
-              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
-              <div class="day-card-sub" contenteditable="true">(시청자 참여)</div>
-            </div>
-            <div class="day-card">
-              <div class="day-card-date" contenteditable="true">12.15 FRI [금요일]</div>
-              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
-              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
-              <div class="day-card-sub" contenteditable="true">(신작 플레이)</div>
-            </div>
-            <div class="day-card">
-              <div class="day-card-date" contenteditable="true">12.16 SAT [토요일]</div>
-              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
-              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
-              <div class="day-card-sub" contenteditable="true">(주말 특집)</div>
-            </div>
-            <div class="day-card">
-              <div class="day-card-date" contenteditable="true">12.17 SUN [일요일]</div>
-              <div class="day-card-time" contenteditable="true">[ 11:22 ]</div>
-              <div class="day-card-title" contenteditable="true">저스트 채팅</div>
-              <div class="day-card-sub" contenteditable="true">(주간 마무리)</div>
-            </div>
+          <div class="notice-bar">
+            <span class="chzzk-tag">NOTICE • CHZZK</span> | 생방송 알림 및 일정 변경은 치지직 공지 확인
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+
+    <div class="section-view" id="weeklySection">
+      <section class="control-panel">
+        <div class="control-grid">
+          <div class="field-box">
+            <label class="field-label" for="weeklyStartInput">📅 주간 시작일 (월요일 기준)</label>
+            <input type="date" class="input-ctrl" id="weeklyStartInput" />
+          </div>
+          <div class="field-box">
+            <span class="field-label">🖼️ 썸네일 이미지</span>
+            <button type="button" class="btn btn-purple" id="weeklyImgBtn">일일 이미지와 동일 적용 / 교체</button>
+          </div>
+        </div>
+
+        <div class="hint-bar">
+          💡 각 요일 박스의 시간·제목·설명을 직접 클릭해 수정하세요. 시간에는 항상 <strong>pm</strong>이 유지되며, 다운로드 시 미리보기와 똑같은 모습으로 저장됩니다.
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-dark" id="saveWeeklyBtn">💾 주간 설정 저장</button>
+          <button type="button" class="btn btn-mint" id="downloadWeeklyPngBtn">📥 주간 PNG 다운</button>
+          <button type="button" class="btn btn-pink" id="downloadWeeklyGifBtn">🎞️ 주간 GIF 다운</button>
+        </div>
+      </section>
+
+      <div class="preview-stage">
+        <div class="weekly-card" id="weeklyCard">
+          <div class="weekly-header">
+            <div class="weekly-header-left">
+              <div class="weekly-thumb" id="weeklyThumb">
+                <img id="weeklyThumbImg" alt="쵸요링 썸네일" />
+                <span>🎀</span>
+              </div>
+              <div>
+                <h2 class="weekly-title" id="weeklyMainTitle" contenteditable="true">쵸요링 주간 일정표</h2>
+                <div class="weekly-range" id="weeklyRangeLabel">WEEKLY SCHEDULE • 12.11 MON - 12.17 SUN</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="weekly-grid" id="weeklyGrid"></div>
+
+          <div class="notice-bar">
+            <span class="chzzk-tag">NOTICE • CHZZK</span> | 생방송 알림 및 일정 변경은 치지직 공지 확인
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
 
   <script>
-    const DEFAULT_TIME = '11:22';
-    const DEFAULT_TITLE = '저스트 채팅';
-    const ENG_DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
-    const KOR_DAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+    const STORAGE_KEY = "choyoring_schedule_v17";
+    const DAYS_KO = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+    const DAYS_EN = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+    const DAYS_SHORT_EN = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-    const inputDate = document.getElementById('input-date');
-    const inputTime = document.getElementById('input-time');
-    const toggleOff = document.getElementById('toggle-off');
-    const headerDateLine = document.getElementById('header-date-line');
-    const boxDateLine = document.getElementById('box-date-line');
-    const boxTimeText = document.getElementById('box-time-text');
-    const programMainText = document.getElementById('program-main-text');
-    const programSubText = document.getElementById('program-sub-text');
-    const innerScheduleBox = document.getElementById('inner-schedule-box');
-    const statusMsg = document.getElementById('status-msg');
-
-    const fileInput = document.getElementById('file-input');
-    const uploadTrigger = document.getElementById('upload-trigger');
-    const artDropzone = document.getElementById('art-dropzone');
-    const mainArtImg = document.getElementById('main-art-img');
-    const miniThumb = document.getElementById('mini-thumb');
-    const artEmptyGuide = document.getElementById('art-empty-guide');
-
-    const weeklyStartDate = document.getElementById('weekly-start-date');
-    const weeklyRangeText = document.getElementById('weekly-range-text');
-
-    let imgPosY = 22;
-    let uploadedFileDataUrl = '';
-    let gifWorkerBlobUrl = null;
-
-    function switchPage(page) {
-      document.getElementById('tab-daily').classList.toggle('active', page === 'daily');
-      document.getElementById('tab-weekly').classList.toggle('active', page === 'weekly');
-      document.getElementById('page-daily').classList.toggle('active', page === 'daily');
-      document.getElementById('page-weekly').classList.toggle('active', page === 'weekly');
+    function getTodayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
     }
 
-    function getGifWorkerUrl() {
-      if (gifWorkerBlobUrl) return gifWorkerBlobUrl;
-      const workerCode = `importScripts("https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js");`;
-      const blob = new Blob([workerCode], { type: 'application/javascript' });
-      gifWorkerBlobUrl = URL.createObjectURL(blob);
-      return gifWorkerBlobUrl;
+    function getMondayISO(baseDateStr) {
+      const d = baseDateStr ? new Date(baseDateStr + "T00:00:00") : new Date();
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
     }
 
-    function setStatus(text) {
-      statusMsg.textContent = text || '';
+    function normalizePmTime(raw) {
+      const clean = (raw || "").trim();
+      if (!clean) return "pm 08:08";
+      if (/^off$/i.test(clean) || clean === "휴방") return "OFF";
+      const withoutMeridiem = clean.replace(/^(am|pm|오전|오후)\s*/i, "").trim();
+      return `pm ${withoutMeridiem || "08:08"}`;
     }
 
-    function initToday() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      inputDate.value = `${yyyy}-${mm}-${dd}`;
-      syncDateLabels(inputDate.value);
-
-      weeklyStartDate.value = `${yyyy}-${mm}-${dd}`;
-      syncWeeklyRange(weeklyStartDate.value);
-    }
-
-    function syncDateLabels(dateStr) {
-      if (!dateStr) return;
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const mm = String(m).padStart(2, '0');
-      const dd = String(d).padStart(2, '0');
-      const engDay = ENG_DAYS[dt.getDay()];
-      const korDay = KOR_DAYS[dt.getDay()];
-
-      headerDateLine.textContent = `TODAY'S BROADCAST • ${mm}.${dd} ${engDay} [${korDay}]`;
-      boxDateLine.textContent = `TODAY • ${mm}.${dd} ${korDay} ♡`;
-    }
-
-    function syncWeeklyRange(startStr) {
-      if (!startStr) return;
-      const [y, m, d] = startStr.split('-').map(Number);
-      const sDt = new Date(y, m - 1, d);
-      const eDt = new Date(y, m - 1, d + 6);
-      const sFmt = `${String(sDt.getMonth() + 1).padStart(2, '0')}.${String(sDt.getDate()).padStart(2, '0')} ${ENG_DAYS[sDt.getDay()].slice(0, 3)}`;
-      const eFmt = `${String(eDt.getMonth() + 1).padStart(2, '0')}.${String(eDt.getDate()).padStart(2, '0')} ${ENG_DAYS[eDt.getDay()].slice(0, 3)}`;
-      weeklyRangeText.textContent = `WEEKLY SCHEDULE • ${sFmt} - ${eFmt}`;
-    }
-
-    inputDate.addEventListener('change', (e) => syncDateLabels(e.target.value));
-    weeklyStartDate.addEventListener('change', (e) => syncWeeklyRange(e.target.value));
-
-    inputTime.addEventListener('input', (e) => {
-      if (toggleOff.checked) {
-        toggleOff.checked = false;
-        applyOffState(false);
+    const DEFAULT_STATE = {
+      daily: {
+        mainTitle: "^ 쵸요링 언제옴? ^",
+        date: "2026-12-10",
+        time: "pm 08:08",
+        topic: "저스트 채팅",
+        desc: "(물멍하다가 토크하다가)",
+        isOff: false,
+        imageDataUrl: "",
+        imagePosY: 50
+      },
+      weekly: {
+        mainTitle: "쵸요링 주간 일정표",
+        startDate: "2026-12-11",
+        days: [
+          { time: "pm 11:22", title: "저스트 채팅", desc: "(소통 & 잡담)", isOff: false },
+          { time: "pm 11:22", title: "저스트 채팅", desc: "(게임 탐방)", isOff: false },
+          { time: "OFF", title: "휴방", desc: "(푹 쉬는 날)", isOff: true },
+          { time: "pm 11:22", title: "저스트 채팅", desc: "(시청자 참여)", isOff: false },
+          { time: "pm 11:22", title: "저스트 채팅", desc: "(신작 플레이)", isOff: false },
+          { time: "pm 11:22", title: "저스트 채팅", desc: "(주말 특집)", isOff: false },
+          { time: "pm 11:22", title: "저스트 채팅", desc: "(주간 마무리)", isOff: false }
+        ]
       }
-      boxTimeText.textContent = `[ ${e.target.value || DEFAULT_TIME} ]`;
-    });
+    };
 
-    function applyOffState(isOff) {
-      if (isOff) {
-        innerScheduleBox.classList.add('is-off');
-        boxTimeText.textContent = '[ OFF ]';
-        if (programMainText.textContent.trim() === DEFAULT_TITLE) {
-          programMainText.textContent = '오늘은 휴방';
-          programSubText.textContent = '(푹 쉬고 내일 봐요 Zzz)';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const merged = structuredClone(DEFAULT_STATE);
+        if (parsed.daily) {
+          Object.assign(merged.daily, parsed.daily);
+          merged.daily.time = merged.daily.isOff ? "OFF" : normalizePmTime(merged.daily.time);
         }
+        if (parsed.weekly && Array.isArray(parsed.weekly.days) && parsed.weekly.days.length === 7) {
+          merged.weekly.mainTitle = parsed.weekly.mainTitle || merged.weekly.mainTitle;
+          merged.weekly.startDate = parsed.weekly.startDate || merged.weekly.startDate;
+          merged.weekly.days = parsed.weekly.days.map((d, i) => ({
+            time: d.isOff ? "OFF" : normalizePmTime(d.time || merged.weekly.days[i].time),
+            title: d.title || merged.weekly.days[i].title,
+            desc: d.desc || merged.weekly.days[i].desc,
+            isOff: Boolean(d.isOff)
+          }));
+        }
+        return merged;
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast("설정이 저장되었습니다!");
+      } catch (e) {
+        showToast("이미지 용량이 커서 화면에만 유지됩니다. 다운로드에는 문제없습니다.");
+      }
+    }
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    const dailyCard = document.getElementById("dailyCard");
+    const dailyMainTitle = document.getElementById("dailyMainTitle");
+    const dailySubHeader = document.getElementById("dailySubHeader");
+    const dailyDateInput = document.getElementById("dailyDateInput");
+    const dailyTimeInput = document.getElementById("dailyTimeInput");
+    const dailyOffCheckbox = document.getElementById("dailyOffCheckbox");
+    const artFrame = document.getElementById("artFrame");
+    const dailyArtImg = document.getElementById("dailyArtImg");
+    const infoDateLine = document.getElementById("infoDateLine");
+    const infoTimeLine = document.getElementById("infoTimeLine");
+    const infoTopicLine = document.getElementById("infoTopicLine");
+    const infoDescLine = document.getElementById("infoDescLine");
+
+    const weeklyCard = document.getElementById("weeklyCard");
+    const weeklyMainTitle = document.getElementById("weeklyMainTitle");
+    const weeklyStartInput = document.getElementById("weeklyStartInput");
+    const weeklyRangeLabel = document.getElementById("weeklyRangeLabel");
+    const weeklyGrid = document.getElementById("weeklyGrid");
+    const weeklyThumb = document.getElementById("weeklyThumb");
+    const weeklyThumbImg = document.getElementById("weeklyThumbImg");
+
+    function formatDateParts(isoStr) {
+      const d = new Date((isoStr || getTodayISO()) + "T00:00:00");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const dow = d.getDay();
+      return {
+        mmdd: `${mm}.${dd}`,
+        ko: DAYS_KO[dow],
+        en: DAYS_EN[dow],
+        shortEn: DAYS_SHORT_EN[dow]
+      };
+    }
+
+    function syncImagesToDOM() {
+      const dataUrl = state.daily.imageDataUrl;
+      if (dataUrl) {
+        dailyArtImg.src = dataUrl;
+        dailyArtImg.style.objectPosition = `center ${state.daily.imagePosY}%`;
+        artFrame.classList.add("has-image");
+
+        weeklyThumbImg.src = dataUrl;
+        weeklyThumb.classList.add("has-image");
       } else {
-        innerScheduleBox.classList.remove('is-off');
-        boxTimeText.textContent = `[ ${inputTime.value || DEFAULT_TIME} ]`;
-        if (programMainText.textContent.trim() === '오늘은 휴방') {
-          programMainText.textContent = DEFAULT_TITLE;
-          programSubText.textContent = '(신작 게임 탐방)';
-        }
+        dailyArtImg.removeAttribute("src");
+        artFrame.classList.remove("has-image");
+
+        weeklyThumbImg.removeAttribute("src");
+        weeklyThumb.classList.remove("has-image");
       }
     }
 
-    toggleOff.addEventListener('change', (e) => applyOffState(e.target.checked));
+    function renderDaily() {
+      const parts = formatDateParts(state.daily.date);
+      dailyMainTitle.textContent = state.daily.mainTitle;
+      dailyDateInput.value = state.daily.date;
+      dailySubHeader.textContent = `TODAY'S BROADCAST • ${parts.mmdd} ${parts.en} [${parts.ko}]`;
+      infoDateLine.textContent = `TODAY • ${parts.mmdd} ${parts.ko} ♡`;
+
+      dailyOffCheckbox.checked = state.daily.isOff;
+      dailyCard.classList.toggle("is-off", state.daily.isOff);
+
+      if (state.daily.isOff) {
+        dailyTimeInput.disabled = true;
+        infoTimeLine.textContent = "[ OFF • 휴방 ]";
+      } else {
+        dailyTimeInput.disabled = false;
+        const pmTime = normalizePmTime(state.daily.time);
+        state.daily.time = pmTime;
+        dailyTimeInput.value = pmTime;
+        infoTimeLine.textContent = `[ ${pmTime} ]`;
+      }
+
+      infoTopicLine.textContent = state.daily.topic;
+      infoDescLine.textContent = state.daily.desc;
+      syncImagesToDOM();
+    }
+
+    function renderWeekly() {
+      weeklyMainTitle.textContent = state.weekly.mainTitle;
+      weeklyStartInput.value = state.weekly.startDate;
+
+      const base = new Date((state.weekly.startDate || getMondayISO()) + "T00:00:00");
+      const end = new Date(base);
+      end.setDate(base.getDate() + 6);
+
+      const startParts = formatDateParts(state.weekly.startDate);
+      const endISO = `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, "0")}-${String(end.getDate()).padStart(2, "0")}`;
+      const endParts = formatDateParts(endISO);
+
+      weeklyRangeLabel.textContent = `WEEKLY SCHEDULE • ${startParts.mmdd} ${startParts.shortEn} - ${endParts.mmdd} ${endParts.shortEn}`;
+
+      weeklyGrid.innerHTML = "";
+      state.weekly.days.forEach((item, idx) => {
+        const cur = new Date(base);
+        cur.setDate(base.getDate() + idx);
+        const curISO = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
+        const p = formatDateParts(curISO);
+
+        const row = document.createElement("div");
+        row.className = `weekly-row${item.isOff ? " is-off" : ""}`;
+
+        const dayEl = document.createElement("div");
+        dayEl.className = "w-day";
+        dayEl.textContent = `${p.mmdd} ${p.shortEn} [${p.ko}]`;
+
+        const timeEl = document.createElement("div");
+        timeEl.className = "w-time-badge";
+        timeEl.contentEditable = item.isOff ? "false" : "true";
+        const displayTime = item.isOff ? "OFF" : normalizePmTime(item.time);
+        item.time = displayTime;
+        timeEl.textContent = `[ ${displayTime} ]`;
+        timeEl.addEventListener("blur", () => {
+          if (item.isOff) return;
+          const rawText = timeEl.textContent.replace(/[\[\]]/g, "").trim();
+          const fixed = normalizePmTime(rawText);
+          state.weekly.days[idx].time = fixed;
+          timeEl.textContent = `[ ${fixed} ]`;
+        });
+
+        const contentEl = document.createElement("div");
+        contentEl.className = "w-content";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "w-title";
+        titleEl.contentEditable = "true";
+        titleEl.textContent = item.title;
+        titleEl.addEventListener("input", () => {
+          state.weekly.days[idx].title = titleEl.textContent;
+        });
+
+        const descEl = document.createElement("span");
+        descEl.className = "w-sub";
+        descEl.contentEditable = "true";
+        descEl.textContent = item.desc;
+        descEl.addEventListener("input", () => {
+          state.weekly.days[idx].desc = descEl.textContent;
+        });
+
+        contentEl.append(titleEl, descEl);
+
+        const offBtn = document.createElement("button");
+        offBtn.type = "button";
+        offBtn.className = "w-off-btn";
+        offBtn.textContent = item.isOff ? "방송 복귀" : "휴방 전환";
+        offBtn.addEventListener("click", () => {
+          state.weekly.days[idx].isOff = !state.weekly.days[idx].isOff;
+          if (state.weekly.days[idx].isOff) {
+            state.weekly.days[idx].title = "휴방";
+            state.weekly.days[idx].desc = "(푹 쉬는 날)";
+          } else {
+            state.weekly.days[idx].time = "pm 11:22";
+            state.weekly.days[idx].title = "저스트 채팅";
+            state.weekly.days[idx].desc = "(소통 & 잡담)";
+          }
+          renderWeekly();
+        });
+
+        row.append(dayEl, timeEl, contentEl, offBtn);
+        weeklyGrid.appendChild(row);
+      });
+
+      syncImagesToDOM();
+    }
 
     function handleImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) return;
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("이미지 또는 GIF 파일만 선택할 수 있습니다.");
+        return;
+      }
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedFileDataUrl = ev.target.result;
-        mainArtImg.src = uploadedFileDataUrl;
-        miniThumb.src = uploadedFileDataUrl;
-        artEmptyGuide.classList.add('hidden');
-        try {
-          localStorage.setItem('choyoring_card_art', uploadedFileDataUrl);
-        } catch (err) {
-          // 용량이 큰 GIF는 현재 세션에서 유지
-        }
+      reader.onload = (e) => {
+        state.daily.imageDataUrl = e.target.result;
+        syncImagesToDOM();
+        showToast("이미지가 적용되었습니다!");
       };
       reader.readAsDataURL(file);
     }
 
-    uploadTrigger.addEventListener('click', () => fileInput.click());
-    artDropzone.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
-
-    [uploadTrigger, artDropzone].forEach((zone) => {
-      zone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        zone.style.outline = '2px dashed #c996ff';
-      });
-      zone.addEventListener('dragleave', () => {
-        zone.style.outline = 'none';
-      });
-      zone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        zone.style.outline = 'none';
-        handleImageFile(e.dataTransfer.files[0]);
-      });
-    });
-
-    document.getElementById('btn-move-up').addEventListener('click', () => {
-      imgPosY = Math.max(0, imgPosY - 6);
-      mainArtImg.style.objectPosition = `center ${imgPosY}%`;
-    });
-
-    document.getElementById('btn-move-down').addEventListener('click', () => {
-      imgPosY = Math.min(100, imgPosY + 6);
-      mainArtImg.style.objectPosition = `center ${imgPosY}%`;
-    });
-
-    function saveCurrentPreset(showAlert = true) {
-      const state = {
-        time: inputTime.value || DEFAULT_TIME,
-        mainText: programMainText.innerHTML || DEFAULT_TITLE,
-        subText: programSubText.innerHTML,
-        imgPosY
-      };
-      localStorage.setItem('choyoring_card_state_v3', JSON.stringify(state));
-      if (showAlert) {
-        alert(`현재 설정(방송 시간 ${state.time} / ${programMainText.textContent.trim()})이 저장되었습니다!`);
-      }
-    }
-
-    document.getElementById('btn-save-state').addEventListener('click', () => saveCurrentPreset(true));
-
-    function saveWeeklyPreset() {
-      const cards = Array.from(document.querySelectorAll('#weekly-grid .day-card')).map((c) => c.innerHTML);
-      localStorage.setItem('choyoring_weekly_v1', JSON.stringify({
-        range: weeklyRangeText.innerHTML,
-        cards
-      }));
-      alert('주간 일정표 설정이 저장되었습니다!');
-    }
-
-    function restoreState() {
-      initToday();
-      inputTime.value = DEFAULT_TIME;
-      boxTimeText.textContent = `[ ${DEFAULT_TIME} ]`;
-      programMainText.textContent = DEFAULT_TITLE;
-
-      const savedArt = localStorage.getItem('choyoring_card_art');
-      if (savedArt) {
-        uploadedFileDataUrl = savedArt;
-        mainArtImg.src = savedArt;
-        miniThumb.src = savedArt;
-        artEmptyGuide.classList.add('hidden');
+    async function captureExactCanvas(element) {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
       }
 
-      const savedState = localStorage.getItem('choyoring_card_state_v3');
-      if (savedState) {
-        try {
-          const s = JSON.parse(savedState);
-          const timeVal = s.time || DEFAULT_TIME;
-          inputTime.value = timeVal;
-          boxTimeText.textContent = `[ ${timeVal} ]`;
-          if (s.mainText && s.mainText.trim() !== '정규 방송') {
-            programMainText.innerHTML = s.mainText;
-          } else {
-            programMainText.textContent = DEFAULT_TITLE;
+      const imgs = Array.from(element.querySelectorAll("img"));
+      await Promise.all(
+        imgs.map((img) => {
+          if (!img.src) return Promise.resolve();
+          if (img.decode) {
+            return img.decode().catch(() => {});
           }
-          if (s.subText) programSubText.innerHTML = s.subText;
-          if (typeof s.imgPosY === 'number') {
-            imgPosY = s.imgPosY;
-            mainArtImg.style.objectPosition = `center ${imgPosY}%`;
-          }
-        } catch (e) {}
-      }
-
-      const savedWeekly = localStorage.getItem('choyoring_weekly_v1');
-      if (savedWeekly) {
-        try {
-          const w = JSON.parse(savedWeekly);
-          if (w.range) weeklyRangeText.innerHTML = w.range;
-          const cardEls = document.querySelectorAll('#weekly-grid .day-card');
-          if (Array.isArray(w.cards)) {
-            w.cards.forEach((html, idx) => {
-              if (cardEls[idx]) cardEls[idx].innerHTML = html;
-            });
-          }
-        } catch (e) {}
-      }
-    }
-
-    function exportDailyPNG() {
-      const target = document.getElementById('schedule-card-export');
-      const pngBtn = document.getElementById('btn-png');
-      pngBtn.disabled = true;
-      setStatus('일일 PNG 생성 중...');
-
-      html2canvas(target, { scale: 3, backgroundColor: '#181322', useCORS: true })
-        .then((canvas) => {
-          const link = document.createElement('a');
-          const tag = (inputDate.value || 'today').replace(/-/g, '');
-          link.download = `쵸요링_언제옴_${tag}.png`;
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          setStatus('일일 PNG 저장 완료!');
-          setTimeout(() => setStatus(''), 2500);
+          return Promise.resolve();
         })
-        .catch(() => {
-          alert('PNG 저장 중 문제가 발생했습니다.');
-          setStatus('');
-        })
-        .finally(() => { pngBtn.disabled = false; });
-    }
+      );
 
-    async function exportDailyGIF() {
-      const target = document.getElementById('schedule-card-export');
-      const gifBtn = document.getElementById('btn-gif');
-      gifBtn.disabled = true;
-      setStatus('일일 GIF 생성 중...');
-
-      try {
-        const baseCanvas = await html2canvas(target, { scale: 2, backgroundColor: '#181322', useCORS: true });
-        const width = baseCanvas.width;
-        const height = baseCanvas.height;
-
-        const gif = new GIF({
-          workers: 2,
-          quality: 10,
-          width,
-          height,
-          workerScript: getGifWorkerUrl()
-        });
-
-        const artRect = document.getElementById('art-dropzone').getBoundingClientRect();
-        const cardRect = target.getBoundingClientRect();
-        const scaleX = width / cardRect.width;
-        const scaleY = height / cardRect.height;
-
-        const artX = Math.round((artRect.left - cardRect.left) * scaleX);
-        const artY = Math.round((artRect.top - cardRect.top) * scaleY);
-        const artW = Math.round(artRect.width * scaleX);
-        const artH = Math.round(artRect.height * scaleY);
-
-        let imgObj = null;
-        if (uploadedFileDataUrl) {
-          imgObj = new Image();
-          imgObj.src = uploadedFileDataUrl;
-          await new Promise((res) => {
-            if (imgObj.complete) return res();
-            imgObj.onload = res;
-            imgObj.onerror = res;
+      const rect = element.getBoundingClientRect();
+      const canvas = await html2canvas(element, {
+        backgroundColor: "#171326",
+        scale: 2,
+        useCORS: true,
+        allowTaint: false,
+        logging: false,
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+        windowWidth: Math.max(document.documentElement.clientWidth, Math.round(rect.width) + 40),
+        onclone: (clonedDoc) => {
+          clonedDoc.querySelectorAll("[contenteditable]").forEach((el) => {
+            el.blur();
+            el.style.outline = "none";
+            el.style.background = "transparent";
           });
-        }
-
-        const frameCount = 6;
-        for (let i = 0; i < frameCount; i++) {
-          const frameCanvas = document.createElement('canvas');
-          frameCanvas.width = width;
-          frameCanvas.height = height;
-          const ctx = frameCanvas.getContext('2d');
-          ctx.drawImage(baseCanvas, 0, 0);
-
-          if (imgObj && imgObj.naturalWidth && imgObj.naturalHeight) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.rect(artX, artY, artW, artH);
-            ctx.clip();
-
-            const phase = (i / frameCount) * Math.PI * 2;
-            const zoom = 1.0 + Math.sin(phase) * 0.015;
-            const imgRatio = imgObj.naturalWidth / imgObj.naturalHeight;
-            const boxRatio = artW / artH;
-
-            let drawW, drawH;
-            if (imgRatio > boxRatio) {
-              drawH = artH * zoom;
-              drawW = drawH * imgRatio;
-            } else {
-              drawW = artW * zoom;
-              drawH = drawW / imgRatio;
-            }
-
-            const drawX = artX + (artW - drawW) / 2;
-            const drawY = artY + (artH - drawH) * (imgPosY / 100);
-            ctx.drawImage(imgObj, drawX, drawY, drawW, drawH);
-            ctx.restore();
+          clonedDoc.querySelectorAll(".w-off-btn").forEach((btn) => {
+            btn.style.display = "none";
+          });
+          const clonedFrame = clonedDoc.getElementById("artFrame");
+          if (clonedFrame && state.daily.imageDataUrl) {
+            const cImg = clonedFrame.querySelector("img");
+            if (cImg) cImg.style.display = "none";
+            clonedFrame.style.backgroundImage = `url("${state.daily.imageDataUrl}")`;
+            clonedFrame.style.backgroundSize = "cover";
+            clonedFrame.style.backgroundRepeat = "no-repeat";
+            clonedFrame.style.backgroundPosition = `center ${state.daily.imagePosY}%`;
           }
-
-          gif.addFrame(frameCanvas, { delay: 140 });
+          const clonedThumb = clonedDoc.getElementById("weeklyThumb");
+          if (clonedThumb && state.daily.imageDataUrl) {
+            const tImg = clonedThumb.querySelector("img");
+            if (tImg) tImg.style.display = "none";
+            clonedThumb.style.backgroundImage = `url("${state.daily.imageDataUrl}")`;
+            clonedThumb.style.backgroundSize = "cover";
+            clonedThumb.style.backgroundPosition = `center ${state.daily.imagePosY}%`;
+          }
         }
+      });
 
-        gif.on('finished', (blob) => {
+      return canvas;
+    }
+
+    async function exportAsPng(element, filenamePrefix) {
+      try {
+        showToast("미리보기와 동일한 고화질 PNG 생성 중...");
+        const canvas = await captureExactCanvas(element);
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            showToast("PNG 생성에 실패했습니다.");
+            return;
+          }
           const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          const tag = (inputDate.value || 'today').replace(/-/g, '');
-          link.download = `쵸요링_언제옴_${tag}.gif`;
-          link.href = url;
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-          setStatus('일일 GIF 저장 완료!');
-          setTimeout(() => setStatus(''), 2500);
-          gifBtn.disabled = false;
-        });
-
-        gif.render();
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${filenamePrefix}_${state.daily.date.replace(/-/g, "")}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("PNG 다운로드 완료!");
+        }, "image/png");
       } catch (err) {
-        alert('GIF 생성 중 문제가 발생했습니다.');
-        setStatus('');
-        gifBtn.disabled = false;
+        showToast("PNG 저장 중 오류가 발생했습니다.");
       }
     }
 
-    function exportWeeklyPNG() {
-      const target = document.getElementById('weekly-card-export');
-      const btn = document.getElementById('btn-weekly-png');
-      btn.disabled = true;
-      setStatus('주간 PNG 생성 중...');
-
-      html2canvas(target, { scale: 2.5, backgroundColor: '#181322', useCORS: true })
-        .then((canvas) => {
-          const link = document.createElement('a');
-          const tag = (weeklyStartDate.value || 'week').replace(/-/g, '');
-          link.download = `쵸요링_주간일정_${tag}.png`;
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          setStatus('주간 PNG 저장 완료!');
-          setTimeout(() => setStatus(''), 2500);
-        })
-        .finally(() => { btn.disabled = false; });
-    }
-
-    async function exportWeeklyGIF() {
-      const target = document.getElementById('weekly-card-export');
-      const btn = document.getElementById('btn-weekly-gif');
-      btn.disabled = true;
-      setStatus('주간 GIF 생성 중...');
-
+    async function exportAsGif(element, filenamePrefix) {
       try {
-        const baseCanvas = await html2canvas(target, { scale: 2, backgroundColor: '#181322', useCORS: true });
+        showToast("GIF 인코딩 중... 잠시만 기다려 주세요.");
+        const baseCanvas = await captureExactCanvas(element);
+
+        const workerRes = await fetch("https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js");
+        const workerCode = await workerRes.text();
+        const workerBlob = new Blob([workerCode], { type: "application/javascript" });
+        const workerUrl = URL.createObjectURL(workerBlob);
+
         const gif = new GIF({
           workers: 2,
-          quality: 10,
+          quality: 8,
           width: baseCanvas.width,
           height: baseCanvas.height,
-          workerScript: getGifWorkerUrl()
+          workerScript: workerUrl
         });
 
-        for (let i = 0; i < 4; i++) {
-          const c = document.createElement('canvas');
-          c.width = baseCanvas.width;
-          c.height = baseCanvas.height;
-          c.getContext('2d').drawImage(baseCanvas, 0, 0);
-          gif.addFrame(c, { delay: 180 });
-        }
+        gif.addFrame(baseCanvas, { delay: 650 });
 
-        gif.on('finished', (blob) => {
+        const frame2 = document.createElement("canvas");
+        frame2.width = baseCanvas.width;
+        frame2.height = baseCanvas.height;
+        const ctx2 = frame2.getContext("2d");
+        ctx2.drawImage(baseCanvas, 0, 0);
+        ctx2.fillStyle = "rgba(157, 107, 255, 0.05)";
+        ctx2.fillRect(0, 0, frame2.width, frame2.height);
+        gif.addFrame(frame2, { delay: 650 });
+
+        gif.on("finished", (blob) => {
+          URL.revokeObjectURL(workerUrl);
           const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          const tag = (weeklyStartDate.value || 'week').replace(/-/g, '');
-          link.download = `쵸요링_주간일정_${tag}.gif`;
-          link.href = url;
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-          setStatus('주간 GIF 저장 완료!');
-          setTimeout(() => setStatus(''), 2500);
-          btn.disabled = false;
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${filenamePrefix}_${state.daily.date.replace(/-/g, "")}.gif`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("GIF 다운로드 완료!");
         });
 
         gif.render();
       } catch (err) {
-        alert('주간 GIF 생성 중 문제가 발생했습니다.');
-        setStatus('');
-        btn.disabled = false;
+        showToast("GIF 생성 중 오류가 발생했습니다. PNG 다운로드를 이용해 주세요.");
       }
     }
 
-    restoreState();
-    saveCurrentPreset(false);
+    document.getElementById("tabDailyBtn").addEventListener("click", () => {
+      document.getElementById("tabDailyBtn").classList.add("active");
+      document.getElementById("tabWeeklyBtn").classList.remove("active");
+      document.getElementById("dailySection").classList.add("active");
+      document.getElementById("weeklySection").classList.remove("active");
+    });
+
+    document.getElementById("tabWeeklyBtn").addEventListener("click", () => {
+      document.getElementById("tabWeeklyBtn").classList.add("active");
+      document.getElementById("tabDailyBtn").classList.remove("active");
+      document.getElementById("weeklySection").classList.add("active");
+      document.getElementById("dailySection").classList.remove("active");
+      renderWeekly();
+    });
+
+    const imageFileInput = document.getElementById("imageFileInput");
+    document.getElementById("uploadTriggerBtn").addEventListener("click", () => imageFileInput.click());
+    document.getElementById("weeklyImgBtn").addEventListener("click", () => imageFileInput.click());
+    artFrame.addEventListener("click", () => imageFileInput.click());
+
+    imageFileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleImageFile(e.target.files[0]);
+      }
+    });
+
+    artFrame.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      artFrame.style.borderColor = "#4DF0C8";
+    });
+    artFrame.addEventListener("dragleave", () => {
+      artFrame.style.borderColor = "#5B4A91";
+    });
+    artFrame.addEventListener("drop", (e) => {
+      e.preventDefault();
+      artFrame.style.borderColor = "#5B4A91";
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleImageFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById("posUpBtn").addEventListener("click", () => {
+      state.daily.imagePosY = Math.max(0, state.daily.imagePosY - 8);
+      syncImagesToDOM();
+    });
+
+    document.getElementById("posDownBtn").addEventListener("click", () => {
+      state.daily.imagePosY = Math.min(100, state.daily.imagePosY + 8);
+      syncImagesToDOM();
+    });
+
+    dailyDateInput.addEventListener("change", (e) => {
+      state.daily.date = e.target.value || getTodayISO();
+      renderDaily();
+    });
+
+    dailyTimeInput.addEventListener("input", (e) => {
+      const pmTime = normalizePmTime(e.target.value);
+      state.daily.time = pmTime;
+      if (!state.daily.isOff) {
+        infoTimeLine.textContent = `[ ${pmTime} ]`;
+      }
+    });
+
+    dailyTimeInput.addEventListener("blur", () => {
+      if (!state.daily.isOff) {
+        const pmTime = normalizePmTime(dailyTimeInput.value);
+        state.daily.time = pmTime;
+        dailyTimeInput.value = pmTime;
+        infoTimeLine.textContent = `[ ${pmTime} ]`;
+      }
+    });
+
+    dailyOffCheckbox.addEventListener("change", (e) => {
+      state.daily.isOff = e.target.checked;
+      renderDaily();
+    });
+
+    dailyMainTitle.addEventListener("input", () => {
+      state.daily.mainTitle = dailyMainTitle.textContent;
+    });
+
+    infoTopicLine.addEventListener("input", () => {
+      state.daily.topic = infoTopicLine.textContent;
+    });
+
+    infoDescLine.addEventListener("input", () => {
+      state.daily.desc = infoDescLine.textContent;
+    });
+
+    weeklyStartInput.addEventListener("change", (e) => {
+      state.weekly.startDate = e.target.value || getMondayISO();
+      renderWeekly();
+    });
+
+    weeklyMainTitle.addEventListener("input", () => {
+      state.weekly.mainTitle = weeklyMainTitle.textContent;
+    });
+
+    document.getElementById("saveDailyBtn").addEventListener("click", saveState);
+    document.getElementById("saveWeeklyBtn").addEventListener("click", saveState);
+
+    document.getElementById("downloadDailyPngBtn").addEventListener("click", () => {
+      exportAsPng(dailyCard, "쵸요링_언제옴");
+    });
+
+    document.getElementById("downloadDailyGifBtn").addEventListener("click", () => {
+      exportAsGif(dailyCard, "쵸요링_언제옴");
+    });
+
+    document.getElementById("downloadWeeklyPngBtn").addEventListener("click", () => {
+      exportAsPng(weeklyCard, "쵸요링_주간일정");
+    });
+
+    document.getElementById("downloadWeeklyGifBtn").addEventListener("click", () => {
+      exportAsGif(weeklyCard, "쵸요링_주간일정");
+    });
+
+    renderDaily();
+    renderWeekly();
   </script>
 </body>
 </html>
