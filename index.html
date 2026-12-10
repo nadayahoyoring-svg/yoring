@@ -7,7 +7,837 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./studio.css" />
+  <style>
+    :root {
+      --bg-page: #0B0812;
+      --bg-panel: #151022;
+      --bg-card: #1E1633;
+      --bg-card-inner: #100C1C;
+      --border-subtle: #3B2D5E;
+      --accent-purple: #9D6BFF;
+      --accent-lavender: #D6BEFF;
+      --accent-mint: #6EE7D2;
+      --text-main: #FFFFFF;
+      --text-sub: #C8BBE6;
+      --text-muted: #8677AB;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    body {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #21163B 0%, var(--bg-page) 68%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title h1 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--accent-lavender);
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .brand-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-lavender);
+      color: #0B0812;
+    }
+
+    .control-panel {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-panel h2 {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent-lavender);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .input-ctrl {
+      width: 100%;
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--accent-purple);
+    }
+
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-purple {
+      background: var(--accent-purple);
+      color: #0B0812;
+    }
+
+    .btn-lavender {
+      background: var(--accent-lavender);
+      color: #0B0812;
+    }
+
+    .btn-mint {
+      background: var(--accent-mint);
+      color: #0B0812;
+    }
+
+    .btn-dark {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-subtle);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--accent-purple);
+      width: 16px;
+      height: 16px;
+    }
+
+    .pos-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pos-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hint-bar {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: rgba(157, 107, 255, 0.12);
+      border: 1px solid rgba(157, 107, 255, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      line-height: 1.45;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .section-view {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-view.active {
+      display: flex;
+    }
+
+    .preview-stage {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      overflow-x: auto;
+      padding: 8px 4px 16px;
+    }
+
+    /* =========================================
+       일일 일정표 카드
+       ========================================= */
+    .daily-card {
+      width: 540px;
+      min-width: 540px;
+      background-color: #261B42;
+      background-image:
+        linear-gradient(45deg, #322457 25%, transparent 25%),
+        linear-gradient(-45deg, #322457 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #322457 75%),
+        linear-gradient(-45deg, transparent 75%, #322457 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+      border: 3px solid #A887F0;
+      border-radius: 22px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow:
+        0 0 0 4px #140E24,
+        0 0 0 7px #7A57C9,
+        0 20px 48px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lace-border-frame {
+      position: relative;
+      border: 2.5px solid #C2A8FA;
+      border-radius: 16px;
+      padding: 16px 14px;
+      background: rgba(20, 14, 36, 0.76);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: inset 0 0 0 3px #3B2866;
+    }
+
+    .lace-top-trim {
+      position: absolute;
+      top: -2px;
+      left: 10px;
+      right: 10px;
+      height: 10px;
+      background-image: radial-gradient(circle at 8px 0, #DFCAFF 5px, transparent 6px);
+      background-size: 16px 10px;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .lace-bottom-trim {
+      position: absolute;
+      bottom: -2px;
+      left: 10px;
+      right: 10px;
+      height: 10px;
+      background-image: radial-gradient(circle at 8px 10px, #DFCAFF 5px, transparent 6px);
+      background-size: 16px 10px;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .daily-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .daily-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cat-pictogram {
+      width: 48px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 0 #1B1033);
+    }
+
+    .daily-title {
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: #E2D1FF;
+      text-shadow:
+        -2px -2px 0 #362066,
+         2px -2px 0 #362066,
+        -2px  2px 0 #362066,
+         2px  2px 0 #362066,
+         0 4px 0 #26154B,
+         0 0 14px rgba(183, 140, 255, 0.55);
+      line-height: 1.15;
+      outline: none;
+    }
+
+    .daily-subtitle {
+      width: 100%;
+      background: #1A122E;
+      border: 2px solid #9674E6;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #F4ECFF;
+      box-shadow: inset 0 0 0 2px #3B2866;
+    }
+
+    .art-frame {
+      width: 100%;
+      height: 360px;
+      border-radius: 14px;
+      border: 2.5px solid #A887F0;
+      background: #120C21;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 3px #362361;
+    }
+
+    .art-frame.drag-over {
+      border-color: #6EE7D2;
+      box-shadow: 0 0 0 3px rgba(110, 231, 210, 0.35);
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      display: none;
+    }
+
+    .art-frame.has-image img {
+      display: block;
+    }
+
+    .art-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 20px;
+      color: #C8BBE6;
+    }
+
+    .art-frame.has-image .art-placeholder {
+      display: none;
+    }
+
+    .art-placeholder strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .art-placeholder span {
+      font-size: 12px;
+      color: #9C8CC4;
+    }
+
+    /* =========================================
+       휴방(OFF) 전용 경고 테이프 & 오프라인 뷰
+       ========================================= */
+    .off-caution-stage {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #281B47 0%, #100A1F 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .daily-card.is-off .art-frame {
+      cursor: default;
+      border-color: #B597F5;
+    }
+
+    .daily-card.is-off .art-frame img,
+    .daily-card.is-off .art-placeholder {
+      display: none !important;
+    }
+
+    .daily-card.is-off .off-caution-stage {
+      display: flex;
+    }
+
+    .caution-tape {
+      position: absolute;
+      left: -15%;
+      width: 130%;
+      height: 30px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #9D7AE8,
+        #9D7AE8 14px,
+        #160F29 14px,
+        #160F29 28px
+      );
+      border-top: 2px solid #D6BEFF;
+      border-bottom: 2px solid #D6BEFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .caution-tape span {
+      background: #160F29;
+      color: #F4ECFF;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      padding: 2px 14px;
+      border-radius: 4px;
+      border: 1px solid #B597F5;
+      white-space: nowrap;
+    }
+
+    .tape-top-a {
+      top: 40px;
+      transform: rotate(-14deg);
+    }
+
+    .tape-top-b {
+      top: 44px;
+      transform: rotate(15deg);
+      opacity: 0.92;
+    }
+
+    .tape-bot-a {
+      bottom: 44px;
+      transform: rotate(-14deg);
+      opacity: 0.92;
+    }
+
+    .tape-bot-b {
+      bottom: 36px;
+      transform: rotate(12deg);
+    }
+
+    .offline-center-banner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      background: rgba(17, 11, 31, 0.95);
+      border-top: 2px solid #B597F5;
+      border-bottom: 2px solid #B597F5;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(157, 122, 232, 0.35);
+    }
+
+    .offline-center-banner .off-main-badge {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #E5D3FF;
+      text-shadow: 0 2px 0 #26154B;
+    }
+
+    .sticker-item {
+      position: absolute;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+    }
+
+    .info-box {
+      background: #18102B;
+      border: 2.5px solid #9D7AE8;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      box-shadow: inset 0 0 0 3px #362361;
+    }
+
+    .info-date-line {
+      font-size: 13px;
+      font-weight: 800;
+      color: #D6BEFF;
+      letter-spacing: 0.03em;
+    }
+
+    .info-time-line {
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 34px;
+      font-weight: 400;
+      color: #E2D1FF;
+      text-shadow:
+        -1.5px -1.5px 0 #362066,
+         1.5px -1.5px 0 #362066,
+        -1.5px  1.5px 0 #362066,
+         1.5px  1.5px 0 #362066,
+         0 3px 0 #26154B;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .info-topic-line {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-top: 2px;
+      outline: none;
+    }
+
+    .info-desc-line {
+      font-size: 14px;
+      font-weight: 700;
+      color: #C8BBE6;
+      outline: none;
+    }
+
+    [contenteditable="true"]:focus {
+      background: rgba(157, 107, 255, 0.22);
+      border-radius: 6px;
+      padding: 0 6px;
+    }
+
+    .notice-bar {
+      background: #1A122E;
+      border: 2px solid #8E6CE0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #E6DAFF;
+      box-shadow: inset 0 0 0 2px #3B2866;
+    }
+
+    .notice-bar span.chzzk-tag {
+      color: #6EE7D2;
+    }
+
+    /* =========================================
+       주간 일정표 카드
+       ========================================= */
+    .weekly-card {
+      width: 820px;
+      min-width: 820px;
+      background-color: #261B42;
+      background-image:
+        linear-gradient(45deg, #322457 25%, transparent 25%),
+        linear-gradient(-45deg, #322457 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #322457 75%),
+        linear-gradient(-45deg, transparent 75%, #322457 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+      border: 3px solid #A887F0;
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow:
+        0 0 0 4px #140E24,
+        0 0 0 7px #7A57C9,
+        0 20px 48px rgba(0, 0, 0, 0.75);
+    }
+
+    .weekly-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px dashed #7A57C9;
+      padding-bottom: 14px;
+    }
+
+    .weekly-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .weekly-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 2px solid #9D7AE8;
+      background: #120C21;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .weekly-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .weekly-thumb.has-image img {
+      display: block;
+    }
+
+    .weekly-thumb.has-image span {
+      display: none;
+    }
+
+    .weekly-title {
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: #DFC9FF;
+      text-shadow: 0 2px 0 #26154B;
+      outline: none;
+    }
+
+    .weekly-range {
+      font-size: 12px;
+      font-weight: 800;
+      color: #C8BBE6;
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+    }
+
+    .weekly-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .weekly-row {
+      display: grid;
+      grid-template-columns: 165px 150px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: #18102B;
+      border: 1.5px solid #5C4199;
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .weekly-row.is-off {
+      background: repeating-linear-gradient(
+        -45deg,
+        #18102B,
+        #18102B 12px,
+        #23173D 12px,
+        #23173D 24px
+      );
+      border-color: #9D7AE8;
+    }
+
+    .w-day {
+      font-size: 13px;
+      font-weight: 800;
+      color: #E3D4FF;
+    }
+
+    .w-time-badge {
+      display: inline-block;
+      background: rgba(157, 122, 232, 0.22);
+      border: 1.5px solid #9D7AE8;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-align: center;
+      outline: none;
+    }
+
+    .weekly-row.is-off .w-time-badge {
+      background: #2E1E52;
+      border-color: #D6BEFF;
+      color: #F0E6FF;
+    }
+
+    .w-content {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .w-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .w-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #B9B0D4;
+      outline: none;
+    }
+
+    .w-off-btn {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid #7A57C9;
+      background: #23193B;
+      color: #D6BEFF;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--accent-purple);
+      color: #0B0812;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
   <div class="app-wrap">
@@ -79,8 +909,7 @@
 
             <div class="daily-header">
               <div class="daily-title-row">
-                <!-- 왼쪽 고양이 픽토그램 -->
-                <svg class="cat-pictogram" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="cat-pictogram" viewBox="0 0 64 58" width="48" height="44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M9 24L11 5L26 16H38L53 5L55 24C59 28 60 35 58 41C56 50 46 55 32 55C18 55 8 50 6 41C4 35 5 28 9 24Z" fill="#A682F2" stroke="#26154B" stroke-width="4" stroke-linejoin="round"/>
                   <path d="M14 21L15 12L22 18" fill="#4C2E8C"/>
                   <path d="M50 21L49 12L42 18" fill="#4C2E8C"/>
@@ -95,8 +924,7 @@
 
                 <h1 class="daily-title" id="dailyMainTitle" contenteditable="true">쵸요링 오늘 안옴</h1>
 
-                <!-- 오른쪽 고양이 픽토그램 -->
-                <svg class="cat-pictogram" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="cat-pictogram" viewBox="0 0 64 58" width="48" height="44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M9 24L11 5L26 16H38L53 5L55 24C59 28 60 35 58 41C56 50 46 55 32 55C18 55 8 50 6 41C4 35 5 28 9 24Z" fill="#A682F2" stroke="#26154B" stroke-width="4" stroke-linejoin="round"/>
                   <path d="M14 21L15 12L22 18" fill="#4C2E8C"/>
                   <path d="M50 21L49 12L42 18" fill="#4C2E8C"/>
@@ -119,7 +947,6 @@
                 <span>상단 '파일 선택' 버튼 또는 이미지 파일 드래그 앤 드롭</span>
               </div>
 
-              <!-- 휴방 모드 전용 배너 (이미지 숨김) -->
               <div class="off-caution-stage" aria-hidden="true">
                 <div class="caution-tape tape-top-a"><span>휴방 • OFF • CAUTION • 휴방 • OFF • CAUTION</span></div>
                 <div class="caution-tape tape-top-b"><span>휴방 • OFF • CAUTION • 휴방 • OFF • CAUTION</span></div>
@@ -132,25 +959,21 @@
                 <div class="caution-tape tape-bot-b"><span>휴방 • OFF • CAUTION • 휴방 • OFF • CAUTION</span></div>
               </div>
 
-              <!-- 좌상단 반창고 스티커 -->
-              <svg class="sticker-item" style="top:14px; left:14px; width:46px; transform:rotate(-28deg);" viewBox="0 0 64 28" fill="none">
+              <svg class="sticker-item" style="top:14px; left:14px; width:46px; height:20px; transform:rotate(-28deg);" viewBox="0 0 64 28" fill="none">
                 <rect x="2" y="2" width="60" height="24" rx="12" fill="#E8D4B8" stroke="#F4EBFF" stroke-width="2.5"/>
                 <rect x="22" y="4" width="20" height="20" rx="4" fill="#CFAF86"/>
                 <circle cx="27" cy="10" r="1.5" fill="#8C6D46"/><circle cx="37" cy="10" r="1.5" fill="#8C6D46"/>
                 <circle cx="27" cy="18" r="1.5" fill="#8C6D46"/><circle cx="37" cy="18" r="1.5" fill="#8C6D46"/>
               </svg>
-              <!-- 우상단 깨진 하트 스티커 -->
-              <svg class="sticker-item" style="top:14px; right:14px; width:34px; transform:rotate(14deg);" viewBox="0 0 36 32" fill="none">
+              <svg class="sticker-item" style="top:14px; right:14px; width:34px; height:30px; transform:rotate(14deg);" viewBox="0 0 36 32" fill="none">
                 <path d="M18 29C18 29 3 19.5 3 10C3 5.5 6.5 2.5 10.5 2.5C13.5 2.5 16 4.2 18 6.8C20 4.2 22.5 2.5 25.5 2.5C29.5 2.5 33 5.5 33 10C33 19.5 18 29 18 29Z" fill="#9D7AE8" stroke="#F4EBFF" stroke-width="2.5"/>
                 <path d="M18 7L15 13L20 17L17 24" stroke="#18102B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <!-- 좌하단 깨진 하트 스티커 -->
-              <svg class="sticker-item" style="bottom:14px; left:14px; width:34px; transform:rotate(-12deg);" viewBox="0 0 36 32" fill="none">
+              <svg class="sticker-item" style="bottom:14px; left:14px; width:34px; height:30px; transform:rotate(-12deg);" viewBox="0 0 36 32" fill="none">
                 <path d="M18 29C18 29 3 19.5 3 10C3 5.5 6.5 2.5 10.5 2.5C13.5 2.5 16 4.2 18 6.8C20 4.2 22.5 2.5 25.5 2.5C29.5 2.5 33 5.5 33 10C33 19.5 18 29 18 29Z" fill="#9D7AE8" stroke="#F4EBFF" stroke-width="2.5"/>
                 <path d="M18 7L15 13L20 17L17 24" stroke="#18102B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <!-- 우하단 반창고 스티커 -->
-              <svg class="sticker-item" style="bottom:14px; right:14px; width:46px; transform:rotate(-24deg);" viewBox="0 0 64 28" fill="none">
+              <svg class="sticker-item" style="bottom:14px; right:14px; width:46px; height:20px; transform:rotate(-24deg);" viewBox="0 0 64 28" fill="none">
                 <rect x="2" y="2" width="60" height="24" rx="12" fill="#B597F5" stroke="#F4EBFF" stroke-width="2.5"/>
                 <rect x="22" y="4" width="20" height="20" rx="4" fill="#8E6CE0"/>
                 <circle cx="27" cy="10" r="1.5" fill="#26154B"/><circle cx="37" cy="10" r="1.5" fill="#26154B"/>
@@ -159,13 +982,11 @@
             </div>
 
             <div class="info-box">
-              <!-- 하단 X자 반창고 스티커 -->
-              <svg class="sticker-item" style="bottom:10px; left:12px; width:38px;" viewBox="0 0 48 48" fill="none">
+              <svg class="sticker-item" style="bottom:10px; left:12px; width:38px; height:38px;" viewBox="0 0 48 48" fill="none">
                 <rect x="6" y="18" width="36" height="12" rx="6" transform="rotate(-45 24 24)" fill="#E8D4B8" stroke="#F4EBFF" stroke-width="2"/>
                 <rect x="6" y="18" width="36" height="12" rx="6" transform="rotate(45 24 24)" fill="#D8BE9A" stroke="#F4EBFF" stroke-width="2"/>
               </svg>
-              <!-- 하단 깨진 하트 스티커 -->
-              <svg class="sticker-item" style="bottom:10px; right:12px; width:32px; transform:rotate(-10deg);" viewBox="0 0 36 32" fill="none">
+              <svg class="sticker-item" style="bottom:10px; right:12px; width:32px; height:28px; transform:rotate(-10deg);" viewBox="0 0 36 32" fill="none">
                 <path d="M18 29C18 29 3 19.5 3 10C3 5.5 6.5 2.5 10.5 2.5C13.5 2.5 16 4.2 18 6.8C20 4.2 22.5 2.5 25.5 2.5C29.5 2.5 33 5.5 33 10C33 19.5 18 29 18 29Z" fill="#9D7AE8" stroke="#F4EBFF" stroke-width="2.5"/>
                 <path d="M18 7L15 13L20 17L17 24" stroke="#18102B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -240,10 +1061,14 @@
   <script src="https://cdn.jsdelivr.net/npm/omggif@1.0.10/omggif.js"></script>
 
   <script>
-    const STORAGE_KEY = "choyoring_schedule_v19";
+    const STORAGE_KEY = "choyoring_schedule_v21";
     const DAYS_KO = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
     const DAYS_EN = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
     const DAYS_SHORT_EN = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+    function cloneDefault(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
 
     function getTodayISO() {
       const d = new Date();
@@ -304,9 +1129,9 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
+        if (!raw) return cloneDefault(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
-        const merged = structuredClone(DEFAULT_STATE);
+        const merged = cloneDefault(DEFAULT_STATE);
         if (parsed.daily) {
           Object.assign(merged.daily, parsed.daily);
           merged.daily.time = merged.daily.isOff ? "OFF" : normalizePmTime(merged.daily.time);
@@ -323,7 +1148,7 @@
         }
         return merged;
       } catch (e) {
-        return structuredClone(DEFAULT_STATE);
+        return cloneDefault(DEFAULT_STATE);
       }
     }
 
@@ -524,16 +1349,77 @@
       reader.readAsDataURL(file);
     }
 
+    async function fallbackCanvasExport(cardEl, format) {
+      if (!window.html2canvas) {
+        throw new Error("내보내기 라이브러리를 불러오지 못했습니다.");
+      }
+      const isGif = format.toLowerCase() === "gif";
+      const canvas = await window.html2canvas(cardEl, {
+        backgroundColor: "#140E24",
+        scale: isGif ? 1.5 : 2,
+        useCORS: true,
+        allowTaint: true,
+        logging: false
+      });
+
+      if (!isGif) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error("PNG 변환 실패"));
+          }, "image/png");
+        });
+      }
+
+      if (!window.GifWriter) {
+        throw new Error("GIF 인코더를 불러오지 못했습니다.");
+      }
+
+      const width = canvas.width;
+      const height = canvas.height;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const imgData = ctx.getImageData(0, 0, width, height).data;
+      const palette = [];
+      const colorMap = new Map();
+      const indexedPixels = new Uint8Array(width * height);
+
+      for (let i = 0, p = 0; i < imgData.length; i += 4, p++) {
+        const r = imgData[i] & 0xf8;
+        const g = imgData[i + 1] & 0xf8;
+        const b = imgData[i + 2] & 0xf8;
+        const key = (r << 16) | (g << 8) | b;
+        let idx = colorMap.get(key);
+        if (idx === undefined) {
+          if (palette.length < 256) {
+            idx = palette.length;
+            palette.push(key);
+            colorMap.set(key, idx);
+          } else {
+            idx = 0;
+            colorMap.set(key, idx);
+          }
+        }
+        indexedPixels[p] = idx;
+      }
+
+      let palSize = 2;
+      while (palSize < palette.length) palSize *= 2;
+      while (palette.length < palSize) palette.push(0x000000);
+
+      const buf = new Uint8Array(width * height * 2 + 4096);
+      const gif = new window.GifWriter(buf, width, height, { loop: 0, palette });
+      gif.addFrame(0, 0, width, height, indexedPixels, { delay: 10 });
+      const endPos = gif.end();
+      return new Blob([buf.subarray(0, endPos)], { type: "image/gif" });
+    }
+
     async function downloadSchedule(card, prefix, format) {
       const buttons = [...document.querySelectorAll(".action-row button[id^=download]")];
       const date = card === dailyCard ? state.daily.date : state.weekly.startDate;
       buttons.forEach((button) => { button.disabled = true; });
       try {
         showToast(`${format.toUpperCase()} 만드는 중…`);
-        const { renderExport } = await import("./export.js");
-        const blob = await renderExport(card, format, (done, total) => {
-          showToast(`GIF 만드는 중… ${done} / ${total}`);
-        });
+        const blob = await fallbackCanvasExport(card, format);
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
