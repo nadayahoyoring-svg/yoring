@@ -6,21 +6,22 @@
   <title>쵸요링 언제옴? • 일정 생성기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #0D0B14;
-      --bg-panel: #151221;
-      --bg-card: #1C182B;
-      --bg-card-inner: #120F1C;
-      --border-subtle: #2F2847;
+      --bg-page: #0B0812;
+      --bg-panel: #151022;
+      --bg-card: #1E1633;
+      --bg-card-inner: #100C1C;
+      --border-subtle: #3B2D5E;
       --border-accent: #9D6BFF;
       --accent-purple: #9D6BFF;
-      --accent-pink: #FF7AD9;
-      --accent-mint: #4DF0C8;
+      --accent-lavender: #D6BEFF;
+      --accent-deep: #6C42C9;
+      --accent-mint: #6EE7D2;
       --text-main: #FFFFFF;
-      --text-sub: #B9B0D4;
-      --text-muted: #7C7399;
+      --text-sub: #C8BBE6;
+      --text-muted: #8677AB;
     }
 
     * {
@@ -31,7 +32,8 @@
 
     body {
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #1A142D 0%, var(--bg-page) 65%);
+      background:
+        radial-gradient(circle at top, #21163B 0%, var(--bg-page) 68%);
       color: var(--text-main);
       min-height: 100vh;
       padding: 24px 16px 64px;
@@ -55,27 +57,33 @@
       flex-wrap: wrap;
       gap: 12px;
       background: var(--bg-panel);
-      border: 1.5px solid var(--border-subtle);
+      border: 2px solid var(--border-subtle);
       border-radius: 16px;
       padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .brand-title {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 16px;
-      font-weight: 900;
     }
 
-    .version-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(157, 107, 255, 0.18);
-      color: #CBB2FF;
-      border: 1px solid rgba(157, 107, 255, 0.45);
+    .brand-title h1 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--accent-lavender);
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .brand-icon {
+      font-size: 20px;
+      color: var(--accent-purple);
     }
 
     .tab-group {
@@ -100,27 +108,24 @@
 
     .tab-btn.active {
       background: var(--accent-purple);
-      border-color: var(--accent-purple);
-      color: #0D0B14;
-    }
-
-    .badge-new {
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 5px;
-      border-radius: 5px;
-      background: var(--accent-pink);
-      color: #0D0B14;
+      border-color: var(--accent-lavender);
+      color: #0B0812;
     }
 
     .control-panel {
       background: var(--bg-panel);
-      border: 1.5px solid var(--border-subtle);
+      border: 2px solid var(--border-subtle);
       border-radius: 18px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .control-panel h2 {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent-lavender);
     }
 
     .control-grid {
@@ -190,17 +195,17 @@
 
     .btn-purple {
       background: var(--accent-purple);
-      color: #0D0B14;
+      color: #0B0812;
     }
 
-    .btn-pink {
-      background: var(--accent-pink);
-      color: #0D0B14;
+    .btn-lavender {
+      background: var(--accent-lavender);
+      color: #0B0812;
     }
 
     .btn-mint {
       background: var(--accent-mint);
-      color: #0D0B14;
+      color: #0B0812;
     }
 
     .btn-dark {
@@ -224,7 +229,7 @@
     }
 
     .toggle-pill input {
-      accent-color: var(--accent-pink);
+      accent-color: var(--accent-purple);
       width: 16px;
       height: 16px;
     }
@@ -249,8 +254,8 @@
     .hint-bar {
       font-size: 12px;
       color: var(--text-sub);
-      background: rgba(157, 107, 255, 0.08);
-      border: 1px solid rgba(157, 107, 255, 0.25);
+      background: rgba(157, 107, 255, 0.1);
+      border: 1px solid rgba(157, 107, 255, 0.3);
       border-radius: 10px;
       padding: 9px 12px;
       line-height: 1.45;
@@ -281,22 +286,65 @@
       padding: 4px 0;
     }
 
+    /* =========================================
+       멘헤라 퍼플 카드 공통 스타일
+       ========================================= */
     .daily-card {
       width: 540px;
       min-width: 540px;
-      background: #171326;
+      background-color: #161026;
       background-image:
-        linear-gradient(rgba(157, 107, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(157, 107, 255, 0.07) 1px, transparent 1px);
-      background-size: 24px 24px;
-      border: 2px solid #483B73;
-      border-radius: 22px;
-      padding: 24px 22px 20px;
+        linear-gradient(45deg, #1E1633 25%, transparent 25%),
+        linear-gradient(-45deg, #1E1633 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1E1633 75%),
+        linear-gradient(-45deg, transparent 75%, #1E1633 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+      border: 3px solid #8D65E8;
+      border-radius: 24px;
+      padding: 26px 24px 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 0 0 4px #110B1F,
+        0 0 0 6px #5C3FA3,
+        0 20px 48px rgba(0, 0, 0, 0.75);
       position: relative;
+      overflow: hidden;
+    }
+
+    .lace-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background-image: radial-gradient(circle at 10px 0, #9D6BFF 7px, transparent 8px);
+      background-size: 20px 14px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .lace-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background-image: radial-gradient(circle at 10px 14px, #9D6BFF 7px, transparent 8px);
+      background-size: 20px 14px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .sparkle-deco {
+      position: absolute;
+      color: #D6BEFF;
+      font-size: 14px;
+      opacity: 0.75;
+      pointer-events: none;
+      user-select: none;
     }
 
     .daily-header {
@@ -304,57 +352,64 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
     }
 
     .daily-title-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .ribbon-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: rgba(157, 107, 255, 0.22);
-      border: 1.5px solid #9D6BFF;
-      color: #E3D4FF;
-      font-size: 15px;
-      font-weight: 900;
+    .cat-pictogram {
+      width: 44px;
+      height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 0 #1A0F33);
     }
 
     .daily-title {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-      text-shadow: 0 2px 10px rgba(157, 107, 255, 0.45);
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: #F4EBFF;
+      -webkit-text-stroke: 1.5px #4A2B8A;
+      text-shadow:
+        0 3px 0 #341D66,
+        0 0 14px rgba(183, 140, 255, 0.75);
+      line-height: 1.15;
+      outline: none;
     }
 
     .daily-subtitle {
+      background: #120C21;
+      border: 1.5px solid #8D65E8;
+      border-radius: 999px;
+      padding: 5px 18px;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #C7B9EE;
+      letter-spacing: 0.06em;
+      color: #E2D1FF;
+      box-shadow: inset 0 0 8px rgba(157, 107, 255, 0.25);
     }
 
     .art-frame {
       width: 100%;
-      height: 390px;
-      border-radius: 16px;
-      border: 2px solid #5B4A91;
-      background: #100D1B;
+      height: 370px;
+      border-radius: 18px;
+      border: 2.5px solid #8D65E8;
+      background: #0F0A1C;
       position: relative;
       overflow: hidden;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.8);
     }
 
     .art-frame img {
@@ -377,7 +432,7 @@
       text-align: center;
       gap: 8px;
       padding: 20px;
-      color: #C7B9EE;
+      color: #C8BBE6;
     }
 
     .art-frame.has-image .art-placeholder {
@@ -392,42 +447,166 @@
 
     .art-placeholder span {
       font-size: 12px;
-      color: #9C91BE;
+      color: #9C8CC4;
+    }
+
+    /* =========================================
+       휴방(OFF) 전용 경고 테이프 & 오프라인 뷰 (이미지 숨김)
+       ========================================= */
+    .off-caution-stage {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, #1E1438 0%, #0D0817 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .daily-card.is-off .art-frame {
+      cursor: default;
+      border-color: #B48CFF;
+    }
+
+    .daily-card.is-off .art-frame img,
+    .daily-card.is-off .art-placeholder {
+      display: none !important;
+    }
+
+    .daily-card.is-off .off-caution-stage {
+      display: flex;
+    }
+
+    .caution-tape {
+      position: absolute;
+      left: -15%;
+      width: 130%;
+      height: 30px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #9D6BFF,
+        #9D6BFF 14px,
+        #120C21 14px,
+        #120C21 28px
+      );
+      border-top: 2px solid #D6BEFF;
+      border-bottom: 2px solid #D6BEFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .caution-tape span {
+      background: #120C21;
+      color: #E8DAFF;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      padding: 2px 14px;
+      border-radius: 4px;
+      border: 1px solid #9D6BFF;
+      white-space: nowrap;
+    }
+
+    .tape-1 {
+      top: 26px;
+      transform: rotate(-8deg);
+    }
+
+    .tape-2 {
+      top: 44px;
+      transform: rotate(11deg);
+      opacity: 0.9;
+    }
+
+    .tape-3 {
+      bottom: 42px;
+      transform: rotate(-10deg);
+      opacity: 0.9;
+    }
+
+    .tape-4 {
+      bottom: 22px;
+      transform: rotate(7deg);
+    }
+
+    .offline-center-banner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      background: rgba(13, 8, 24, 0.94);
+      border-top: 2.5px solid #B48CFF;
+      border-bottom: 2.5px solid #B48CFF;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(157, 107, 255, 0.35);
+    }
+
+    .offline-center-banner .off-main-badge {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #E8DAFF;
+      text-shadow: 0 0 12px rgba(180, 140, 255, 0.7);
+    }
+
+    .offline-center-banner .off-sub-note {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #A894D6;
+      letter-spacing: 0.08em;
+    }
+
+    .sticker-item {
+      position: absolute;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
     }
 
     .info-box {
-      background: #141022;
-      border: 2px solid #6E58B5;
-      border-radius: 16px;
+      background: #110B20;
+      border: 2.5px solid #8D65E8;
+      border-radius: 18px;
       padding: 18px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      position: relative;
+      box-shadow: inset 0 0 16px rgba(157, 107, 255, 0.18);
     }
 
     .info-date-line {
       font-size: 14px;
       font-weight: 800;
-      color: #D7C9FF;
-      letter-spacing: 0.02em;
+      color: #D6BEFF;
+      letter-spacing: 0.03em;
     }
 
     .info-time-line {
-      font-size: 32px;
-      font-weight: 900;
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 36px;
+      font-weight: 400;
       color: #FFFFFF;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.02em;
       line-height: 1.15;
+      text-shadow: 0 0 14px rgba(180, 140, 255, 0.65);
     }
 
     .daily-card.is-off .info-time-line {
-      color: #FF85B3;
+      color: #D6BEFF;
+      text-shadow: 0 0 16px rgba(157, 107, 255, 0.9);
     }
 
     .info-topic-line {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: #FFFFFF;
       margin-top: 2px;
@@ -435,48 +614,57 @@
     }
 
     .info-desc-line {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      color: #C7B9EE;
+      color: #C2B2E8;
       outline: none;
     }
 
     [contenteditable="true"]:focus {
-      background: rgba(157, 107, 255, 0.16);
+      background: rgba(157, 107, 255, 0.22);
       border-radius: 6px;
       padding: 0 6px;
     }
 
     .notice-bar {
-      background: #120E1E;
-      border: 1.5px solid #483B73;
-      border-radius: 12px;
-      padding: 10px 14px;
+      background: #110B20;
+      border: 1.5px solid #6E4EC2;
+      border-radius: 999px;
+      padding: 9px 14px;
       text-align: center;
       font-size: 12px;
       font-weight: 800;
-      color: #D7C9FF;
+      color: #D6BEFF;
     }
 
     .notice-bar span.chzzk-tag {
-      color: #4DF0C8;
+      color: #6EE7D2;
     }
 
+    /* =========================================
+       주간 일정표 카드 (보라색 멘헤라 스타일)
+       ========================================= */
     .weekly-card {
       width: 820px;
       min-width: 820px;
-      background: #171326;
+      background-color: #161026;
       background-image:
-        linear-gradient(rgba(157, 107, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(157, 107, 255, 0.07) 1px, transparent 1px);
-      background-size: 24px 24px;
-      border: 2px solid #483B73;
-      border-radius: 22px;
+        linear-gradient(45deg, #1E1633 25%, transparent 25%),
+        linear-gradient(-45deg, #1E1633 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1E1633 75%),
+        linear-gradient(-45deg, transparent 75%, #1E1633 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+      border: 3px solid #8D65E8;
+      border-radius: 24px;
       padding: 26px 24px 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 0 0 4px #110B1F,
+        0 0 0 6px #5C3FA3,
+        0 20px 48px rgba(0, 0, 0, 0.75);
     }
 
     .weekly-header {
@@ -484,7 +672,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      border-bottom: 1.5px solid #352B57;
+      border-bottom: 2px dashed #5C3FA3;
       padding-bottom: 14px;
     }
 
@@ -497,15 +685,15 @@
     .weekly-thumb {
       width: 64px;
       height: 64px;
-      border-radius: 14px;
+      border-radius: 16px;
       border: 2px solid #9D6BFF;
-      background: #100D1B;
+      background: #100B1F;
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 24px;
     }
 
     .weekly-thumb img {
@@ -524,15 +712,18 @@
     }
 
     .weekly-title {
-      font-size: 25px;
-      font-weight: 900;
-      color: #FFFFFF;
+      font-family: "Jua", "Noto Sans KR", sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: #F4EBFF;
+      text-shadow: 0 2px 0 #341D66;
+      outline: none;
     }
 
     .weekly-range {
       font-size: 12px;
       font-weight: 800;
-      color: #C7B9EE;
+      color: #C8BBE6;
       letter-spacing: 0.06em;
       margin-top: 3px;
     }
@@ -548,15 +739,21 @@
       grid-template-columns: 165px 150px 1fr auto;
       align-items: center;
       gap: 12px;
-      background: #130F20;
-      border: 1.5px solid #3B3061;
-      border-radius: 12px;
+      background: #120C21;
+      border: 1.5px solid #4A357A;
+      border-radius: 14px;
       padding: 11px 14px;
     }
 
     .weekly-row.is-off {
-      opacity: 0.72;
-      border-color: #2B2442;
+      background: repeating-linear-gradient(
+        -45deg,
+        #150E26,
+        #150E26 12px,
+        #1D1433 12px,
+        #1D1433 24px
+      );
+      border-color: #7D58D1;
     }
 
     .w-day {
@@ -568,7 +765,7 @@
     .w-time-badge {
       display: inline-block;
       background: rgba(157, 107, 255, 0.22);
-      border: 1px solid #9D6BFF;
+      border: 1.5px solid #9D6BFF;
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 900;
@@ -579,9 +776,9 @@
     }
 
     .weekly-row.is-off .w-time-badge {
-      background: rgba(255, 122, 217, 0.16);
-      border-color: #FF7AD9;
-      color: #FF9CE3;
+      background: #2B1C4D;
+      border-color: #C8A2FF;
+      color: #E8DAFF;
     }
 
     .w-content {
@@ -608,11 +805,11 @@
     .w-off-btn {
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 7px;
-      border: 1px solid #483B73;
-      background: #1C182B;
-      color: #C7B9EE;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid #6E4EC2;
+      background: #1E1633;
+      color: #D6BEFF;
       cursor: pointer;
     }
 
@@ -622,7 +819,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(14px);
       background: var(--accent-purple);
-      color: #0D0B14;
+      color: #0B0812;
       font-size: 13px;
       font-weight: 900;
       padding: 10px 18px;
@@ -644,8 +841,11 @@
   <div class="app-wrap">
     <header class="top-bar">
       <div class="brand-title">
-        <span class="brand-icon" aria-hidden="true">✿</span>
-        <div><h1>쵸요링 언제옴?</h1><p>방송 일정 생성기</p></div>
+        <span class="brand-icon" aria-hidden="true">🐱</span>
+        <div>
+          <h1>쵸요링 언제옴?</h1>
+          <p>보라 멘헤라 방송 일정 생성기</p>
+        </div>
       </div>
       <div class="tab-group">
         <button type="button" class="tab-btn active" id="tabDailyBtn">📅 일일 일정표</button>
@@ -689,22 +889,54 @@
         </div>
 
         <div class="hint-bar">
-          미리보기에서 제목과 설명을 바로 수정할 수 있어요. GIF를 올리면 GIF 다운로드에 원본 움직임이 담겨요.
+          휴방(OFF) 모드를 켜면 상단 제목이 자동으로 <b>‘쵸요링 오늘 안옴’</b>으로 바뀌고, 이미지 없이 휴방 경고 테이프 배너가 표시됩니다.
         </div>
 
         <div class="action-row">
           <button type="button" class="btn btn-dark" id="saveDailyBtn">💾 현재 설정 저장</button>
           <button type="button" class="btn btn-mint" id="downloadDailyPngBtn">📥 고화질 PNG</button>
-          <button type="button" class="btn btn-pink" id="downloadDailyGifBtn">🎞️ GIF 저장</button>
+          <button type="button" class="btn btn-lavender" id="downloadDailyGifBtn">🎞️ GIF 저장</button>
         </div>
       </section>
 
       <div class="preview-stage">
         <div class="daily-card" id="dailyCard">
+          <div class="lace-top" aria-hidden="true"></div>
+          <div class="lace-bottom" aria-hidden="true"></div>
+          <span class="sparkle-deco" style="top:18px; left:24px;">✦</span>
+          <span class="sparkle-deco" style="top:22px; right:26px;">✦</span>
+
           <div class="daily-header">
             <div class="daily-title-row">
-              <span class="ribbon-badge">🎀</span>
-              <h1 class="daily-title" id="dailyMainTitle" contenteditable="true">^ 쵸요링 언제옴? ^</h1>
+              <!-- 왼쪽 고양이 픽토그램 -->
+              <svg class="cat-pictogram" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 24L12 6L26 16H38L52 6L54 24C58 28 59 34 58 40C56 49 46 54 32 54C18 54 8 49 6 40C5 34 6 28 10 24Z" fill="#9D6BFF" stroke="#F4EBFF" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M15 21L16 12L23 18" fill="#4A2B8A"/>
+                <path d="M49 21L48 12L41 18" fill="#4A2B8A"/>
+                <circle cx="23" cy="33" r="3.2" fill="#161026"/>
+                <circle cx="41" cy="33" r="3.2" fill="#161026"/>
+                <path d="M28 39C29.5 41 31 41 32 39C33 41 34.5 41 36 39" stroke="#161026" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="4" y1="33" x2="12" y2="34" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="4" y1="39" x2="12" y2="38" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="60" y1="33" x2="52" y2="34" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="60" y1="39" x2="52" y2="38" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+
+              <h1 class="daily-title" id="dailyMainTitle" contenteditable="true">쵸요링 언제옴?</h1>
+
+              <!-- 오른쪽 고양이 픽토그램 -->
+              <svg class="cat-pictogram" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 24L12 6L26 16H38L52 6L54 24C58 28 59 34 58 40C56 49 46 54 32 54C18 54 8 49 6 40C5 34 6 28 10 24Z" fill="#9D6BFF" stroke="#F4EBFF" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M15 21L16 12L23 18" fill="#4A2B8A"/>
+                <path d="M49 21L48 12L41 18" fill="#4A2B8A"/>
+                <circle cx="23" cy="33" r="3.2" fill="#161026"/>
+                <circle cx="41" cy="33" r="3.2" fill="#161026"/>
+                <path d="M28 39C29.5 41 31 41 32 39C33 41 34.5 41 36 39" stroke="#161026" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="4" y1="33" x2="12" y2="34" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="4" y1="39" x2="12" y2="38" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="60" y1="33" x2="52" y2="34" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="60" y1="39" x2="52" y2="38" stroke="#F4EBFF" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
             </div>
             <div class="daily-subtitle" id="dailySubHeader">TODAY'S BROADCAST • 12.10 THURSDAY [목요일]</div>
           </div>
@@ -715,9 +947,51 @@
               <strong>🖼️ 여기를 클릭해 오늘의 쵸요링 이미지·움짤 넣기</strong>
               <span>상단 '파일 선택' 버튼 또는 이미지 파일 드래그 앤 드롭</span>
             </div>
+
+            <!-- 휴방 모드 전용 배너 (이미지 숨김) -->
+            <div class="off-caution-stage" aria-hidden="true">
+              <div class="caution-tape tape-1"><span>휴방 • OFF • CAUTION • 휴방 • OFF • CAUTION</span></div>
+              <div class="caution-tape tape-2"><span>NO STREAM TODAY • SYSTEM OFFLINE • 휴방</span></div>
+
+              <div class="offline-center-banner">
+                <div class="off-main-badge">SYSTEM OFFLINE • 휴방</div>
+                <div class="off-sub-note">TODAY IS REST DAY — NO BROADCAST</div>
+              </div>
+
+              <div class="caution-tape tape-3"><span>휴방 • OFF • CAUTION • 휴방 • OFF • CAUTION</span></div>
+              <div class="caution-tape tape-4"><span>SLEEPING • RECHARGING • SEE YOU NEXT TIME</span></div>
+            </div>
+
+            <!-- 상단 반창고 & 깨진 하트 스티커 -->
+            <svg class="sticker-item" style="top:14px; left:14px; width:46px; transform:rotate(-28deg);" viewBox="0 0 64 28" fill="none">
+              <rect x="2" y="2" width="60" height="24" rx="12" fill="#E6D2B5" stroke="#F4EBFF" stroke-width="2.5"/>
+              <rect x="22" y="4" width="20" height="20" rx="4" fill="#CFAF86"/>
+              <circle cx="27" cy="10" r="1.5" fill="#8C6D46"/><circle cx="37" cy="10" r="1.5" fill="#8C6D46"/>
+              <circle cx="27" cy="18" r="1.5" fill="#8C6D46"/><circle cx="37" cy="18" r="1.5" fill="#8C6D46"/>
+            </svg>
+            <svg class="sticker-item" style="top:16px; right:16px; width:34px; transform:rotate(14deg);" viewBox="0 0 36 32" fill="none">
+              <path d="M18 29C18 29 3 19.5 3 10C3 5.5 6.5 2.5 10.5 2.5C13.5 2.5 16 4.2 18 6.8C20 4.2 22.5 2.5 25.5 2.5C29.5 2.5 33 5.5 33 10C33 19.5 18 29 18 29Z" fill="#9D6BFF" stroke="#F4EBFF" stroke-width="2.5"/>
+              <path d="M18 7L15 13L20 17L17 24" stroke="#161026" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="sticker-item" style="bottom:14px; right:14px; width:46px; transform:rotate(-24deg);" viewBox="0 0 64 28" fill="none">
+              <rect x="2" y="2" width="60" height="24" rx="12" fill="#B596F5" stroke="#F4EBFF" stroke-width="2.5"/>
+              <rect x="22" y="4" width="20" height="20" rx="4" fill="#8D65E8"/>
+              <circle cx="27" cy="10" r="1.5" fill="#341D66"/><circle cx="37" cy="10" r="1.5" fill="#341D66"/>
+              <circle cx="27" cy="18" r="1.5" fill="#341D66"/><circle cx="37" cy="18" r="1.5" fill="#341D66"/>
+            </svg>
           </div>
 
           <div class="info-box">
+            <!-- 하단 X자 반창고 & 깨진 하트 스티커 -->
+            <svg class="sticker-item" style="bottom:12px; left:14px; width:38px;" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="18" width="36" height="12" rx="6" transform="rotate(-45 24 24)" fill="#E6D2B5" stroke="#F4EBFF" stroke-width="2"/>
+              <rect x="6" y="18" width="36" height="12" rx="6" transform="rotate(45 24 24)" fill="#D8BE9A" stroke="#F4EBFF" stroke-width="2"/>
+            </svg>
+            <svg class="sticker-item" style="bottom:12px; right:14px; width:32px; transform:rotate(-10deg);" viewBox="0 0 36 32" fill="none">
+              <path d="M18 29C18 29 3 19.5 3 10C3 5.5 6.5 2.5 10.5 2.5C13.5 2.5 16 4.2 18 6.8C20 4.2 22.5 2.5 25.5 2.5C29.5 2.5 33 5.5 33 10C33 19.5 18 29 18 29Z" fill="#9D6BFF" stroke="#F4EBFF" stroke-width="2.5"/>
+              <path d="M18 7L15 13L20 17L17 24" stroke="#161026" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
             <div class="info-date-line" id="infoDateLine">TODAY • 12.10 목요일 ♡</div>
             <div class="info-time-line" id="infoTimeLine">[ pm 08:08 ]</div>
             <div class="info-topic-line" id="infoTopicLine" contenteditable="true">저스트 채팅</div>
@@ -733,7 +1007,7 @@
 
     <div class="section-view" id="weeklySection">
       <section class="control-panel">
-        <h2>일정 편집</h2>
+        <h2>주간 일정 편집</h2>
         <div class="control-grid">
           <div class="field-box">
             <label class="field-label" for="weeklyStartInput">📅 주간 시작일 (월요일 기준)</label>
@@ -752,7 +1026,7 @@
         <div class="action-row">
           <button type="button" class="btn btn-dark" id="saveWeeklyBtn">💾 주간 설정 저장</button>
           <button type="button" class="btn btn-mint" id="downloadWeeklyPngBtn">📥 주간 고화질 PNG</button>
-          <button type="button" class="btn btn-pink" id="downloadWeeklyGifBtn">🎞️ 주간 GIF 저장</button>
+          <button type="button" class="btn btn-lavender" id="downloadWeeklyGifBtn">🎞️ 주간 GIF 저장</button>
         </div>
       </section>
 
@@ -762,7 +1036,7 @@
             <div class="weekly-header-left">
               <div class="weekly-thumb" id="weeklyThumb">
                 <img id="weeklyThumbImg" alt="쵸요링 썸네일" />
-                <span>🎀</span>
+                <span>🐱</span>
               </div>
               <div>
                 <h2 class="weekly-title" id="weeklyMainTitle" contenteditable="true">쵸요링 주간 일정표</h2>
@@ -787,7 +1061,7 @@
   <script src="https://cdn.jsdelivr.net/npm/omggif@1.0.10/omggif.js"></script>
 
   <script>
-    const STORAGE_KEY = "choyoring_schedule_v17";
+    const STORAGE_KEY = "choyoring_schedule_v18";
     const DAYS_KO = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
     const DAYS_EN = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
     const DAYS_SHORT_EN = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -821,7 +1095,8 @@
 
     const DEFAULT_STATE = {
       daily: {
-        mainTitle: "^ 쵸요링 언제옴? ^",
+        mainTitle: "쵸요링 언제옴?",
+        offTitle: "쵸요링 오늘 안옴",
         date: "2026-12-10",
         time: "pm 08:08",
         topic: "저스트 채팅",
@@ -944,7 +1219,6 @@
 
     function renderDaily() {
       const parts = formatDateParts(state.daily.date);
-      dailyMainTitle.textContent = state.daily.mainTitle;
       dailyDateInput.value = state.daily.date;
       dailySubHeader.textContent = `TODAY'S BROADCAST • ${parts.mmdd} ${parts.en} [${parts.ko}]`;
       infoDateLine.textContent = `TODAY • ${parts.mmdd} ${parts.ko} ♡`;
@@ -953,9 +1227,11 @@
       dailyCard.classList.toggle("is-off", state.daily.isOff);
 
       if (state.daily.isOff) {
+        dailyMainTitle.textContent = state.daily.offTitle || "쵸요링 오늘 안옴";
         dailyTimeInput.disabled = true;
         infoTimeLine.textContent = "[ OFF • 휴방 ]";
       } else {
+        dailyMainTitle.textContent = state.daily.mainTitle || "쵸요링 언제옴?";
         dailyTimeInput.disabled = false;
         const pmTime = normalizePmTime(state.daily.time);
         state.daily.time = pmTime;
@@ -1114,7 +1390,9 @@
     const imageFileInput = document.getElementById("imageFileInput");
     document.getElementById("uploadTriggerBtn").addEventListener("click", () => imageFileInput.click());
     document.getElementById("weeklyImgBtn").addEventListener("click", () => imageFileInput.click());
-    artFrame.addEventListener("click", () => imageFileInput.click());
+    artFrame.addEventListener("click", () => {
+      if (!state.daily.isOff) imageFileInput.click();
+    });
 
     imageFileInput.addEventListener("change", (e) => {
       if (e.target.files && e.target.files[0]) {
@@ -1124,7 +1402,7 @@
 
     artFrame.addEventListener("dragover", (e) => {
       e.preventDefault();
-      artFrame.classList.add("drag-over");
+      if (!state.daily.isOff) artFrame.classList.add("drag-over");
     });
     artFrame.addEventListener("dragleave", () => {
       artFrame.classList.remove("drag-over");
@@ -1132,7 +1410,7 @@
     artFrame.addEventListener("drop", (e) => {
       e.preventDefault();
       artFrame.classList.remove("drag-over");
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      if (!state.daily.isOff && e.dataTransfer.files && e.dataTransfer.files[0]) {
         handleImageFile(e.dataTransfer.files[0]);
       }
     });
@@ -1171,11 +1449,22 @@
 
     dailyOffCheckbox.addEventListener("change", (e) => {
       state.daily.isOff = e.target.checked;
+      if (state.daily.isOff) {
+        state.daily.topic = "오늘은 휴방";
+        state.daily.desc = "(푹 쉬고 다음 방송에서 만나요)";
+      } else {
+        if (state.daily.topic === "오늘은 휴방") state.daily.topic = "저스트 채팅";
+        if (state.daily.desc === "(푹 쉬고 다음 방송에서 만나요)") state.daily.desc = "(물멍하다가 토크하다가)";
+      }
       renderDaily();
     });
 
     dailyMainTitle.addEventListener("input", () => {
-      state.daily.mainTitle = dailyMainTitle.textContent;
+      if (state.daily.isOff) {
+        state.daily.offTitle = dailyMainTitle.textContent;
+      } else {
+        state.daily.mainTitle = dailyMainTitle.textContent;
+      }
     });
 
     infoTopicLine.addEventListener("input", () => {
@@ -1199,11 +1488,13 @@
     document.getElementById("saveWeeklyBtn").addEventListener("click", saveState);
 
     document.getElementById("downloadDailyPngBtn").addEventListener("click", () => {
-      downloadSchedule(dailyCard, "쵸요링_언제옴", "png");
+      const filePrefix = state.daily.isOff ? "쵸요링_오늘안옴" : "쵸요링_언제옴";
+      downloadSchedule(dailyCard, filePrefix, "png");
     });
 
     document.getElementById("downloadDailyGifBtn").addEventListener("click", () => {
-      downloadSchedule(dailyCard, "쵸요링_언제옴", "gif");
+      const filePrefix = state.daily.isOff ? "쵸요링_오늘안옴" : "쵸요링_언제옴";
+      downloadSchedule(dailyCard, filePrefix, "gif");
     });
 
     document.getElementById("downloadWeeklyPngBtn").addEventListener("click", () => {
